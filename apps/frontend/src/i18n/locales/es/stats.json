@@ -66,5 +66,34 @@
   "platforms": {
     "title": "Dónde juegas",
     "empty": "Aún no hay plataformas. En la página de cada juego, di dónde lo jugaste."
+  },
+  "activity": {
+    "title": "Actividad",
+    "metricLabel": "Mostrar",
+    "periodLabel": "Periodo",
+    "metric": {
+      "finished": "Terminados",
+      "started": "Empezados",
+      "added": "Añadidos"
+    },
+    "period": {
+      "month": "Por mes",
+      "year": "Por año"
+    },
+    "prevYear": "Año anterior",
+    "nextYear": "Año siguiente",
+    "inYear": "{{count}} en {{year}}",
+    "inTotal": "{{count}} en total",
+    "empty": {
+      "finished": "Aún no has terminado ningún juego.",
+      "started": "Aún no hay fechas de inicio. Añádelas en la página de cada juego.",
+      "added": "Aún no hay juegos en la estantería."
+    },
+    "emptyYear": "Nada en {{year}}.",
+    "note": {
+      "finished": "Cuenta la fecha de fin de cada juego, o el día en que se guardó si no la tiene.",
+      "started": "Cuenta la fecha de inicio que pusiste en cada juego.",
+      "added": "Cuenta el día en que cada juego entró en la estantería."
+    }
   }
 }

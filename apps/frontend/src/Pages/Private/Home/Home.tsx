@@ -110,29 +110,35 @@ const Home = () => {
       {library && library.items.length > 0 && <Home_Spotlight entries={library.items} />}
 
       {library && (
-      <div className='Home_Shelves'>
-        {SHELVES.map((shelf) => {
-          const entries = byShelf[shelf];
-          return (
-            <section key={shelf} className={`Home_Shelf ${shelf}${entries.length ? '' : ' empty'}`} aria-labelledby={`shelf-${shelf}`}>
-              {/* Shelf divider: a coloured spine with the shelf's name and how many games it holds */}
-              <div className='Home_Shelf_Divider'>
-                <span className='Home_Shelf_Count' aria-label={t('count', { count: entries.length })}>{entries.length}</span>
-                {entries.length > 0 && <h2 id={`shelf-${shelf}`}>{t(`shelves.${shelf}`)}</h2>}
-              </div>
+        <>
+          {/* Shelves with games: each one a unit of its own */}
+          <div className='Home_Shelves'>
+            {SHELVES.filter((shelf) => byShelf[shelf].length > 0).map((shelf) => (
+              <section key={shelf} className={`Home_Shelf ${shelf}`} aria-labelledby={`shelf-${shelf}`}>
+                <header className='Home_Shelf_Head'>
+                  <span className='Home_Shelf_Count' role='img' aria-label={t('count', { count: byShelf[shelf].length })}>{byShelf[shelf].length}</span>
+                  <h2 id={`shelf-${shelf}`}>{t(`shelves.${shelf}`)}</h2>
+                </header>
+                <Shelf_Row entries={byShelf[shelf]} />
+              </section>
+            ))}
+          </div>
 
-              {entries.length === 0
-                ? (
-                  <div className='Home_Shelf_Empty'>
+          {/* Empty shelves: small cards side by side, so they don't take a row each */}
+          {SHELVES.some((shelf) => byShelf[shelf].length === 0) && (
+            <div className='Home_Shelves_Empty'>
+              {SHELVES.filter((shelf) => byShelf[shelf].length === 0).map((shelf) => (
+                <section key={shelf} className={`Home_Shelf_Tile ${shelf}`} aria-labelledby={`shelf-${shelf}`}>
+                  <span className='Home_Shelf_Count' aria-hidden='true'>0</span>
+                  <div>
                     <h2 id={`shelf-${shelf}`}>{t(`shelves.${shelf}`)}</h2>
                     <p>{t(`emptyShelf.${shelf}`)}</p>
                   </div>
-                )
-                : <Shelf_Row entries={entries} />}
-            </section>
-          );
-        })}
-      </div>
+                </section>
+              ))}
+            </div>
+          )}
+        </>
       )}
 
       {/* Everything renders at once when the shelf arrives: nothing grows or shrinks afterwards */}

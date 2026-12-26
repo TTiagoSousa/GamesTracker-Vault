@@ -1,10 +1,10 @@
 @use '../../../Styles/Fonts.scss' as Font;
 @use '../../../Styles/Mixins.scss' as Mixin;
 
-// Home: greeting and four full-width shelves, one per status
-// group. Each shelf has the name, the count and the covers facing out (with the
-// name below) on top of a board in the group's color. The row has a fixed height
-// and scrolls horizontally; an empty shelf is just a low strip with a sentence.
+// Home: greeting, spotlight and one unit per status group with games: its own
+// surface tinted with the group's colour, the count and name on top, and the covers
+// (the row has a fixed height and scrolls sideways). Empty groups
+// are small cards side by side below.
 .Home {
   @include Mixin.Pages_Configs;
   gap: 48px;
@@ -36,60 +36,82 @@
   .Home_Shelves{
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 20px;
   }
 
-  // A shelf: a coloured divider on the left (like the dividers in a record shop or
-  // a box spine), then the covers. The colour says which shelf it is; nothing
-  // underlines the row.
-  .Home_Shelf{
+  // Each status group's colour: the count badge, the edge, the wash and the tiles
+  .Home_Shelf,
+  .Home_Shelf_Tile{
     --shelf-color: var(--game-status-playing);
     --shelf-ink: var(--status-ink);
     &.done{ --shelf-color: var(--game-status-finished); }
     &.later{ --shelf-color: var(--game-status-later); --shelf-ink: #FFFFFF; }
     &.dropped{ --shelf-color: var(--game-status-dropped); --shelf-ink: #FFFFFF; }
-
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
   }
 
-  .Home_Shelf_Divider{
-    height: calc(var(--case-width) * 4 / 3);
-    box-sizing: border-box;
-    padding: 14px 0 16px;
+  // A shelf unit: its own surface, a coloured edge on the left and a faint wash of the
+  // group's colour from the top, so the four groups read apart at a glance.
+  .Home_Shelf{
+    --shelf-pad: 24px;
+
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    border-radius: var(--spine-radius);
-    background: var(--shelf-color);
-    color: var(--shelf-ink);
+    gap: 18px;
+    padding: 20px var(--shelf-pad) 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--border-radius);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--shelf-color) 9%, transparent) 0, transparent 120px),
+      var(--surface);
+    overflow: hidden;
 
-    // Read from bottom to top, like the spines on the sign-in page
+    &::before{
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: var(--shelf-color);
+    }
+  }
+
+  .Home_Shelf_Head{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
     h2{
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
       font-family: Font.$font_family_display;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 600;
       letter-spacing: 0;
-      white-space: nowrap;
+      color: var(--text-main);
     }
   }
 
   .Home_Shelf_Count{
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    border-radius: var(--ctrl-radius);
+    background: var(--shelf-color);
+    color: var(--shelf-ink);
     font-family: Font.$font_family_display;
-    font-size: 21px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 
   // Cover (3:4) + two lines of name + one line of label/hours
   .Home_Shelf_Row{
     --row-height: calc(var(--case-width) * 4 / 3 + 13.5px * 1.3 * 2 + 20px + 16px);
 
+    position: relative;
+    z-index: 1;
     height: var(--row-height);
     display: grid;
     grid-auto-flow: column;
@@ -102,29 +124,37 @@
     box-sizing: content-box;
   }
 
-  // Empty shelf: a short divider with the name across, and the sentence next to it
-  .Home_Shelf.empty{
-    align-items: center;
-
-    .Home_Shelf_Divider{
-      height: 64px;
-      padding: 0;
-      justify-content: center;
-
-    }
+  // Empty shelves: compact cards side by side
+  .Home_Shelves_Empty{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
   }
 
-  .Home_Shelf_Empty{
+  .Home_Shelf_Tile{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--border-radius);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+
+    .Home_Shelf_Count{
+      background: color-mix(in srgb, var(--shelf-color) 18%, transparent);
+      color: var(--shelf-color);
+    }
+
     h2{
       font-family: Font.$font_family_display;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
+      line-height: 30px;
       color: var(--text-main);
     }
 
     p{
-      margin-top: 4px;
-      font-size: 15px;
+      font-size: 13.5px;
       line-height: 1.5;
       color: var(--text-soft);
     }
@@ -233,8 +263,8 @@
   // --- Random game ------------------------------------------------------------------------
   // Text and buttons on the left; on the right the picked game, in a fixed-height space
   .Random_Pick{
-    @include Mixin.Panel_Surface;
-    padding: 24px 0 0;
+    @include Mixin.Frame_Surface;
+    padding: 22px 24px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: 24px;
@@ -280,10 +310,9 @@
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    border-left: 1px solid var(--line);
-    padding-left: 24px;
-
-    @media (max-width: 860px){ border-left: 0; padding-left: 0; }
+    padding: 0 16px;
+    border-radius: var(--ctrl-radius);
+    background: var(--surface-2);
   }
 
   .Random_Pick_Placeholder{
@@ -386,22 +415,21 @@
 
     .Home_Hero p{ margin-top: 6px; font-size: 14.5px; line-height: 1.5; }
 
-    .Home_Shelves{ gap: 32px; }
+    .Home_Shelves{ gap: 14px; }
 
-    .Home_Shelf{ grid-template-columns: 48px minmax(0, 1fr); gap: 14px; }
-    .Home_Shelf_Divider{ padding: 10px 0 12px; }
-    .Home_Shelf_Divider h2{ font-size: 14px; }
-    .Home_Shelf_Count{ font-size: 18px; }
-    .Home_Shelf.empty .Home_Shelf_Divider{ height: 48px; }
-    .Home_Shelf_Empty h2{ font-size: 15px; }
-    .Home_Shelf_Empty p{ font-size: 13.5px; }
+    .Home_Shelf{ --shelf-pad: 16px; padding-top: 16px; gap: 14px; }
+    .Home_Shelf_Head h2{ font-size: 16px; }
+    .Home_Shelf_Count{ min-width: 26px; height: 26px; font-size: 13.5px; }
+    .Home_Shelves_Empty{ grid-template-columns: 1fr; gap: 8px; }
+    .Home_Shelf_Tile{ padding: 12px 14px; }
+    .Home_Shelf_Tile h2{ line-height: 26px; }
     .Home_Shelf_Row{ gap: 12px; padding-bottom: 10px; }
 
     .Home_Game_Name{ font-size: 12.5px; min-height: calc(12.5px * 1.3 * 2); }
 
     // Random game: short text, two buttons side by side and a low result
     .Random_Pick{
-      padding: 16px 0 0;
+      padding: 16px;
       gap: 16px;
 
       h2{ font-size: 15px; }
@@ -665,8 +693,6 @@
 // ===========================================================================
 .Home{
   .Home_Hero h1{ font-size: 20px; color: var(--text-soft); font-weight: 500; }
-
-  .Home_Shelf{ grid-template-columns: 48px minmax(0, 1fr); gap: 20px; }
 
   .Home_Shelf_Track{
     position: relative;

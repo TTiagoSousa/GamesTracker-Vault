@@ -58,6 +58,17 @@ export async function getLibraryStats(
   let backlogMissing = 0;
   const ratings = Array.from({ length: 10 }, () => 0);
   const perYear = new Map<number, number>();
+  // Per month ("2026-11"): games finished, started and added to the shelf
+  const months = new Map<
+    string,
+    { finished: number; started: number; added: number }
+  >();
+  const bump = (date: Date, key: 'finished' | 'started' | 'added') => {
+    const month = date.toISOString().slice(0, 7);
+    const row = months.get(month) ?? { finished: 0, started: 0, added: 0 };
+    row[key] += 1;
+    months.set(month, row);
+  };
   const genres = new Map<string, number>();
   const platforms = new Map<string, number>();
   const withHours: {
@@ -68,6 +79,8 @@ export async function getLibraryStats(
 
   for (const entry of entries) {
     counts[entry.status] += 1;
+    bump(entry.createdAt, 'added');
+    if (entry.startedAt) bump(entry.startedAt, 'started');
 
     if (entry.status === LibraryStatus.PLAN_TO_PLAY) {
       // The backlog: each game's main story average
@@ -99,8 +112,10 @@ export async function getLibraryStats(
       platforms.set(entry.platform, (platforms.get(entry.platform) ?? 0) + 1);
 
     if (FINISHED.includes(entry.status)) {
-      const year = (entry.finishedAt ?? entry.updatedAt).getUTCFullYear();
+      const finishedOn = entry.finishedAt ?? entry.updatedAt;
+      const year = finishedOn.getUTCFullYear();
       perYear.set(year, (perYear.get(year) ?? 0) + 1);
+      bump(finishedOn, 'finished');
     }
 
     for (const genre of entry.game.genres)
@@ -141,6 +156,10 @@ export async function getLibraryStats(
     finishedPerYear: [...perYear.entries()]
       .sort((a, b) => a[0] - b[0])
       .map(([year, count]) => ({ year, count })),
+    // Only the months with something in them, oldest first
+    timeline: [...months.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([month, row]) => ({ month, ...row })),
     genres: top(genres, 8),
     // Where the user plays, from the platform they set on each game
     platforms: top(platforms, 8),

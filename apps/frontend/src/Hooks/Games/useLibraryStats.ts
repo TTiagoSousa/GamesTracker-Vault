@@ -10,6 +10,15 @@ export interface StatsGame {
   status: LibraryStatus;
 }
 
+export interface TimelineMonth {
+  month: string;
+  finished: number;
+  started: number;
+  added: number;
+}
+
+export type TimelineMetric = 'finished' | 'started' | 'added';
+
 export interface LibraryStats {
   total: number;
   counts: Record<LibraryStatus, number>;
@@ -26,6 +35,8 @@ export interface LibraryStats {
   backlog: { games: number; hours: number; missingGames: number };
   rating: { average: number | null; rated: number; distribution: number[] };
   finishedPerYear: { year: number; count: number }[];
+  // Per month ("2026-11"), only months with something in them; an older server sends none
+  timeline?: TimelineMonth[];
   genres: { name: string; count: number }[];
   platforms?: { name: string; count: number }[];
   topRated: (StatsGame & { rating: number })[];

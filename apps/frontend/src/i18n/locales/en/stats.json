@@ -66,5 +66,34 @@
   "platforms": {
     "title": "Where you play",
     "empty": "No platforms yet. On each game page, say where you played it."
+  },
+  "activity": {
+    "title": "Activity",
+    "metricLabel": "Show",
+    "periodLabel": "Period",
+    "metric": {
+      "finished": "Finished",
+      "started": "Started",
+      "added": "Added"
+    },
+    "period": {
+      "month": "By month",
+      "year": "By year"
+    },
+    "prevYear": "Previous year",
+    "nextYear": "Next year",
+    "inYear": "{{count}} in {{year}}",
+    "inTotal": "{{count}} in total",
+    "empty": {
+      "finished": "You haven’t finished any games yet.",
+      "started": "No start dates yet. Add them on each game’s page.",
+      "added": "No games on the shelf yet."
+    },
+    "emptyYear": "Nothing in {{year}}.",
+    "note": {
+      "finished": "Counts each game’s end date, or the day it was saved when it has none.",
+      "started": "Counts the start date you set on each game.",
+      "added": "Counts the day each game went on the shelf."
+    }
   }
 }

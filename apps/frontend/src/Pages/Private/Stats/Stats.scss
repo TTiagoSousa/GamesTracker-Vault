@@ -8,9 +8,9 @@
 // with the ones entered by the user.
 .Stats {
   @include Mixin.Pages_Configs;
-  gap: 48px;
+  gap: 20px;
 
-  --panel-pad: 20px;
+  --panel-pad: 22px;
   --estimated-fill: repeating-linear-gradient(135deg, var(--accent) 0 4px, transparent 4px 8px);
 
   // Color of each status, for spines, legend keys and covers
@@ -69,8 +69,8 @@
   }
 
   .Stats_Empty{
-    @include Mixin.Panel_Surface;
-    padding: 24px 0 0;
+    @include Mixin.Frame_Surface;
+    padding: var(--panel-pad);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -92,7 +92,8 @@
 
   // --- Summary: four equal cells, separated by rules ---------------------------------------
   .Stats_Summary{
-    @include Mixin.Panel_Surface;
+    @include Mixin.Frame_Surface;
+    padding: 0 0 var(--panel-pad);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
 
@@ -103,14 +104,14 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 20px 24px 0;
+    padding: var(--panel-pad) 24px 0;
     min-width: 0;
 
-    &:first-child{ padding-left: 0; }
+    &:first-child{ padding-left: var(--panel-pad); }
     & + .Stats_Summary_Item{ border-left: 1px solid var(--line); }
 
     @media (max-width: 900px){
-      &:nth-child(3){ border-left: none; padding-left: 0; }
+      &:nth-child(3){ border-left: none; padding-left: var(--panel-pad); }
       &:nth-child(n + 3){ border-top: 1px solid var(--line); margin-top: 20px; }
     }
   }
@@ -141,14 +142,14 @@
   .Stats_Row{
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px;
+    gap: 20px;
     align-items: stretch;
 
     @media (max-width: 860px){ grid-template-columns: 1fr; }
   }
 
   .Stats_Panel{
-    @include Mixin.Panel_Surface;
+    @include Mixin.Frame_Surface;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -159,7 +160,8 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-    padding: 16px 0 0;
+    padding: 18px var(--panel-pad) 14px;
+    border-bottom: 1px solid var(--line);
 
     h2{
       @include Mixin.Section_Title(16px);
@@ -179,7 +181,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 16px 0 0;
+    padding: 18px var(--panel-pad) var(--panel-pad);
   }
 
   .Stats_Text{
@@ -258,38 +260,155 @@
     }
   }
 
-  // --- Completed per year --------------------------------------------------------------------
-  .Stats_Years{
-    display: flex;
-    align-items: flex-end;
-    gap: 16px;
-    height: 170px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--line-strong);
+  // --- Activity: finished, started or added, by month or by year --------------------------
+  .Stats_Activity{
+    --metric-color: var(--game-status-finished);
+    &.metric-started{ --metric-color: var(--game-status-playing); }
+    &.metric-added{ --metric-color: var(--game-status-later); }
   }
 
-  .Stats_Year{
-    height: 100%;
-    min-width: 48px;
+  .Stats_Activity_Controls{
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: flex-end;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
-  .Stats_Year_Count{
+  .Stats_Activity_Right{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  // Segmented control: one choice of a few, the chosen one raised
+  .Stats_Segmented{
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    border-radius: var(--ctrl-radius);
+    background: var(--surface-2);
+
+    button{
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: calc(var(--ctrl-radius) - 2px);
+      background: none;
+      color: var(--text-soft);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+
+      &:hover{ color: var(--text-main); }
+      &:focus-visible{ outline: 2px solid var(--accent); outline-offset: 1px; }
+
+      &[aria-checked='true']{
+        background: var(--surface-3);
+        color: var(--text-main);
+        box-shadow: inset 0 0 0 1px var(--line-strong);
+      }
+    }
+
+    // Each metric's colour, so the switch also works as the chart's key
+    .dot-finished::before,
+    .dot-started::before,
+    .dot-added::before{
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--game-status-finished);
+    }
+    .dot-started::before{ background: var(--game-status-playing); }
+    .dot-added::before{ background: var(--game-status-later); }
+  }
+
+  .Stats_Year_Stepper{
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+
+    span{
+      min-width: 48px;
+      text-align: center;
+      font-family: Font.$font_family_display;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button{
+      width: 32px;
+      height: 32px;
+      padding: 8px;
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--ctrl-radius);
+      background: none;
+      color: var(--text-main);
+      cursor: pointer;
+
+      svg{ width: 100%; height: 100%; }
+      &:first-child svg{ transform: rotate(90deg); }
+      &:last-child svg{ transform: rotate(-90deg); }
+
+      &:hover:not(:disabled){ border-color: var(--accent); color: var(--accent); }
+      &:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+      &:disabled{ opacity: .35; cursor: default; }
+    }
+  }
+
+  .Stats_Activity_Chart{
+    position: relative;
+    height: 190px;
+    display: grid;
+    grid-auto-flow: column;
+    gap: 8px;
+    align-items: end;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--line-strong);
+
+    // Months fill the width; years keep a steady width and scroll if there are many
+    &.month{ grid-auto-columns: minmax(0, 1fr); }
+    &.year{ grid-auto-columns: minmax(44px, 72px); overflow-x: auto; justify-content: start; }
+  }
+
+  .Stats_Activity_Col{
+    height: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-rows: 18px 1fr 20px;
+    justify-items: center;
+    align-items: end;
+    gap: 4px;
+
+    &.future{ opacity: .35; }
+    &.current .Stats_Activity_Label{ color: var(--text-main); }
+  }
+
+  .Stats_Activity_Count{
     font-family: Font.$font_family_display;
     font-size: 13px;
     font-weight: 600;
     color: var(--text-main);
+    font-variant-numeric: tabular-nums;
   }
 
-  // One spine per game, stacked like boxes lying flat
-  .Stats_Year_Stack{
-    width: 40px;
-    min-height: 8px;
+  // One spine per game, stacked like boxes lying flat; past 14 it is one block
+  .Stats_Activity_Stack{
+    width: min(100%, 40px);
+    height: 0;
+    min-height: 0;
+    align-self: end;
     display: flex;
     flex-direction: column-reverse;
     gap: 2px;
@@ -298,13 +417,50 @@
       flex: 1;
       min-height: 3px;
       border-radius: 1px;
-      background: var(--accent);
+      background: var(--metric-color);
     }
   }
 
-  .Stats_Year_Label{
-    font-size: 12.5px;
+  // An empty month: a faint base, so the twelve slots are still readable
+  .Stats_Activity_Col .Stats_Activity_Stack:empty{
+    height: 3px;
+    border-radius: 1px;
+    background: var(--line);
+  }
+
+  .Stats_Activity_Label{
+    font-size: 12px;
     font-weight: 600;
+    color: var(--text-faint);
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  .Stats_Activity_Overlay{
+    position: absolute;
+    inset: 0 0 24px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    color: var(--text-soft);
+    pointer-events: none;
+  }
+
+  .Stats_Activity_Empty{
+    min-height: 120px;
+    display: grid;
+    place-items: center;
+    padding: 0 16px;
+    border-radius: var(--ctrl-radius);
+    background: var(--surface-2);
+    font-size: 14px;
+    text-align: center;
+    color: var(--text-soft);
+  }
+
+  .Stats_Activity_Note{
+    font-size: 12.5px;
+    line-height: 1.5;
     color: var(--text-faint);
   }
 
@@ -498,7 +654,12 @@
     .Stats_Legend{ font-size: 13px; }
     .Stats_Legend.columns{ grid-template-columns: 1fr; }
     .Stats_Ratings{ min-height: 140px; gap: 4px; }
-    .Stats_Years{ height: 140px; gap: 12px; }
+    .Stats_Activity_Chart{ height: 150px; }
+    .Stats_Activity_Chart.month{ gap: 4px; }
+    .Stats_Activity_Controls{ flex-direction: column; align-items: stretch; }
+    .Stats_Activity_Right{ justify-content: space-between; }
+    .Stats_Activity_Controls > .Stats_Segmented{ display: flex; }
+    .Stats_Activity_Controls > .Stats_Segmented button{ flex: 1; justify-content: center; padding: 0 8px; font-size: 13px; }
     .Stats_Game{ height: 48px; gap: 10px; grid-template-columns: 16px 30px minmax(0, 1fr) auto; }
     .Stats_Game_Cover{ width: 30px; }
     .Stats_Game_Name{ font-size: 13.5px; }

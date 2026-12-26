@@ -4,10 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { useLibraryStats, type LibraryStats, type StatsGame } from '../../../Hooks/Games/useLibraryStats';
 import { LIBRARY_STATUSES } from '../../../Hooks/Games/detailTypes';
 import { dateLocale } from '../../../i18n';
+import Stats_Activity from './Stats_Activity';
 import './Stats.scss';
 
-// A year's stack fits this many spines; the rest goes in the number on top
-const MAX_STACK = 14;
 // The highlight lists always have this many rows (missing ones stay empty)
 const TOP_ROWS = 5;
 
@@ -87,7 +86,6 @@ const Top_List = ({ games, value, empty }: { games: StatsGame[]; value: (index: 
 const Stats_Body = ({ stats, t, tl }: { stats: LibraryStats; t: T; tl: T }) => {
   const { hours, backlog, rating } = stats;
   const loggedShare = hours.total > 0 ? (hours.logged / hours.total) * 100 : 0;
-  const maxYear = Math.max(1, ...stats.finishedPerYear.map((y) => y.count));
   const maxRating = Math.max(1, ...rating.distribution);
   const maxGenre = Math.max(1, ...stats.genres.map((g) => g.count));
   // An older server sends no platforms
@@ -147,23 +145,7 @@ const Stats_Body = ({ stats, t, tl }: { stats: LibraryStats; t: T; tl: T }) => {
         </Panel>
       </div>
 
-      <Panel title={t('years.title')} aside={t('years.count', { count: stats.finished })}>
-        {stats.finishedPerYear.length ? (
-          <div className='Stats_Years'>
-            {stats.finishedPerYear.map(({ year, count }) => (
-              <div key={year} className='Stats_Year' title={t('years.count', { count })}>
-                <span className='Stats_Year_Count'>{count}</span>
-                <span className='Stats_Year_Stack' style={{ height: `${(count / maxYear) * 100}%` }}>
-                  {Array.from({ length: Math.min(count, MAX_STACK) }, (_, i) => <span key={i} />)}
-                </span>
-                <span className='Stats_Year_Label'>{year}</span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className='Stats_Text'>{t('years.empty')}</p>
-        )}
-      </Panel>
+      <Stats_Activity timeline={stats.timeline ?? []} />
 
       <div className='Stats_Row'>
         <Panel
