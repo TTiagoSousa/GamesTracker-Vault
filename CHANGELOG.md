@@ -7,6 +7,16 @@ Spanish, are in [`releases/`](./releases) and in the app under Admin → Version
 
 ## [Unreleased]
 
+### Added
+
+- **Activity in Stats**: games finished, started or added to the shelf, by month (one year
+  at a time) or by year.
+
+### Changed
+
+- Home shelves and the Stats panels sit on their own surfaces, so each group reads apart;
+  empty shelves are small cards side by side.
+
 ## [1.2.0] - 2026-11-14
 
 ### Added

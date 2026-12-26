@@ -155,7 +155,7 @@ Whatever isn't sent ends up empty.
 
 `/library/stats` returns `{ total, finished, counts, completionRate, hours: { total,
 logged, estimated, … }, backlog, rating: { average, rated, distribution },
-finishedPerYear: [{ year, count }], genres: [{ name, count }], platforms: [{ name, count }], topRated, mostPlayed,
+finishedPerYear: [{ year, count }], timeline: [{ month, finished, started, added }], genres: [{ name, count }], platforms: [{ name, count }], topRated, mostPlayed,
 factsComplete }`. Hours you didn't log are estimated from IGDB's average times.
 
 ## Games (IGDB)

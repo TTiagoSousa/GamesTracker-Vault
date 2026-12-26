@@ -61,8 +61,10 @@ The user's shelf, with real data from `useLibrary` (`GET /library`):
   IGDB"), the name, the status or year · genres · rating, and "Open the game" (`Link` to
   `/Vault/Game/:id`) — or a sentence (`random.placeholder`, the empty list or the API
   error).
-- **Shelves** (`Home_Shelves`): four panels (`Panel_Surface`) stacked, full
-  width, in the order of `SHELVES` (`detailTypes.ts`). Each status goes into one of them via
+- **Shelves** (`Home_Shelves`): one framed unit per group **with games** (its own surface,
+  a 4px edge and a faint wash in the group's colour, the count badge and the name on top),
+  stacked full width in the order of `SHELVES` (`detailTypes.ts`). Groups with no games are
+  small dashed cards side by side below (`Home_Shelves_Empty`). Each status goes into one of them via
   `SHELF_OF` (`Record<LibraryStatus, Shelf>`), so **every** game appears:
 
   | Shelf | Name | Statuses | Colour (dot and board) |
@@ -310,7 +312,7 @@ entry's `hoursPlayed`, or `null`).
 `/Vault/Stats` ("Stats" tab). It uses `useLibraryStats` (`GET /library/stats`).
 Texts in `stats:*` (status names in `library:*`).
 
-A regular grid: the summary strip and, below it, rows of two panels with **the same
+A regular grid of framed panels (`Frame_Surface`): the summary strip and, below it, rows of two panels with **the same
 height** (`Stats_Row`, one column below 860px) or one full-width panel. All
 panels (`Panel`, a local component) have the same header — title on the left, a short
 note on the right (`Stats_Panel_Aside`), rule below — and the same spacing.
@@ -329,9 +331,12 @@ note on the right (`Stats_Panel_Aside`), rule below — and the same spacing.
   hours — faded when zero); and the row of **spines** by status (width
   proportional to the count) with the legend of the seven statuses in two columns. The bar and the
   row have the same height (48px), so the two panels line up.
-- **Finished per year** (full width) — a **stack of spines** per year, height
-  proportional to the largest, up to 14 spines drawn (the exact number on top), on a
-  `--game-status-finished` board.
+- **Activity** (`Stats_Activity.tsx`, full width) — games **finished**, **started** or
+  **added** (a segmented switch that doubles as the colour key: finished green, started
+  amber, added blue) **by month** (Jan–Dec of one year, with ‹ year › to step between the
+  years that have data; future months faded) or **by year** (from the first year with data,
+  at least the last five). One stacked spine per game, up to 14, then a solid block. Data from
+  `timeline` (`activity.*` texts).
 - **Your ratings** | **Genres** — ten columns (1 to 10) that fill the panel, with the
   count on top (the average and how many have a rating in the header); and the 8 most
   frequent genres in horizontal bars.

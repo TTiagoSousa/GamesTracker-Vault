@@ -208,6 +208,7 @@ doesn't exist or is older than 7 days).
   backlog: { games, hours, missingGames },        // PLAN_TO_PLAY, by the main story average
   rating: { average, rated, distribution },       // distribution: 10 counts (ratings 1–10)
   finishedPerYear: { year, count }[],             // by ascending year
+  timeline: { month, finished, started, added }[],  // "2026-11"; only months with data, ascending
   genres: { name, count }[],                      // the 8 most frequent
   topRated:   (StatsGame & { rating })[],         // up to 5
   mostPlayed: (StatsGame & { hours, estimated })[],   // up to 5
