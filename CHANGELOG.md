@@ -7,6 +7,8 @@ Spanish, are in [`releases/`](./releases) and in the app under Admin → Version
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-26
+
 ### Added
 
 - **Activity in Stats**: games finished, started or added to the shelf, by month (one year
@@ -91,7 +93,8 @@ First public release.
   up to 1.6.0, whose history was folded into this release; existing Proxmox installs move
   over with `deploy/proxmox/switch-repo.sh` ([docs/updating.md](./docs/updating.md#moving-from-the-old-repository)).
 
-[Unreleased]: https://github.com/TTiagoSousa/GamesTracker-Vault/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/TTiagoSousa/GamesTracker-Vault/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/TTiagoSousa/GamesTracker-Vault/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/TTiagoSousa/GamesTracker-Vault/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/TTiagoSousa/GamesTracker-Vault/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/TTiagoSousa/GamesTracker-Vault/compare/v1.0.0...v1.0.1
