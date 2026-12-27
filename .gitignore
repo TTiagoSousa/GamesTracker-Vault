@@ -28,3 +28,9 @@ study/
 .claude/settings.local.json
 /CLAUDE.md
 .claude/
+
+# Local MCP servers (may point to private hosts)
+.mcp.json
+
+# Local agent skills lock file
+skills-lock.json
