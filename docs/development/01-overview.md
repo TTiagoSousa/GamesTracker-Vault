@@ -17,8 +17,8 @@ your personal shelf, with a status, hours, dates, rating and notes. What's there
   password) and deletes accounts — never their own nor that of the last administrator.
 - **Versions and updates** — the admin sees the installed version, the releases with
   notes, and updates the installation from inside the app.
-- **Preferences** — theme (night, day, automatic) and language (pt-PT, en, es, fr, de,
-  it), saved in the browser.
+- **Preferences** — theme (night, day, automatic) and language (pt-PT, en, es), saved
+  in the browser.
 - **Game search** (`/Vault/Search`) — text and filters (platform, genre, theme, mode,
   perspective, type, year, minimum rating) over the IGDB API; covers from the IGDB CDN,
   nothing stored locally. Each result opens the game page.

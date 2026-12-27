@@ -45,7 +45,7 @@ under `/api`. On Proxmox, nginx serves the files and forwards `/api/*` to the se
 | Piece | Where | Notes |
 |---|---|---|
 | Server | `apps/backend` | NestJS 11, Prisma 7 (`@prisma/adapter-pg`), class-validator. Controller → service → helper (one function per file) → repository. |
-| Web app | `apps/frontend` | React 19, Vite, SCSS, i18next (pt-PT, en, es, fr, de, it). |
+| Web app | `apps/frontend` | React 19, Vite, SCSS, i18next (pt-PT, en, es). |
 | Shared types | `packages/shared` | Roles and types used by both, built to CJS and ESM. |
 | Android | `apps/android` | Java, one Activity with a WebView, no external libraries. |
 | Installs | `deploy/docker`, `deploy/proxmox` | Docker image and compose; LXC installer, updater and maintenance commands. |
