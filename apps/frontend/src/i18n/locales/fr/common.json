@@ -1,0 +1,24 @@
+{
+  "actions": {
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "create": "Créer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "back": "Retour",
+    "confirm": "Confirmer",
+    "retry": "Réessayer"
+  },
+  "state": {
+    "loading": "chargement…",
+    "saving": "enregistrement…",
+    "empty": "(vide)"
+  },
+  "errors": {
+    "generic": "Une erreur s’est produite.",
+    "pageTitle": "Cette page a rencontré une erreur",
+    "pageText": "Une erreur s’est produite lors de l’affichage de cette page. Le reste de l’application fonctionne toujours.",
+    "retry": "Réessayer"
+  }
+}

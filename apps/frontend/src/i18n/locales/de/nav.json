@@ -1,0 +1,24 @@
+{
+  "menu": {
+    "home": "Startseite",
+    "settings": "Einstellungen",
+    "admin": "Admin",
+    "stats": "Statistiken",
+    "assistant": "Assistent",
+    "prices": "Preise"
+  },
+  "sidebar": {
+    "menu": "Menü",
+    "lightMode": "Heller Modus",
+    "darkMode": "Dunkler Modus",
+    "logout": "Abmelden",
+    "search": "Suche",
+    "account": "Mein Konto",
+    "assistantKey": "Assistent (Claude)",
+    "help": "Hilfe",
+    "androidApp": "Android-App",
+    "changeServer": "Server wechseln"
+  },
+  "unreadAlerts_one": "{{count}} neuer Alarm",
+  "unreadAlerts_other": "{{count}} neue Alarme"
+}

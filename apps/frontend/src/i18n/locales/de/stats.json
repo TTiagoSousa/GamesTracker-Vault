@@ -1,0 +1,99 @@
+{
+  "title": "Statistiken",
+  "loading": "Zahlen werden berechnet…",
+  "loadFailed": "Deine Statistiken konnten nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen.",
+  "empty": "Dein Regal ist leer. Sobald du Spiele hinzufügst, erscheinen hier die Zahlen.",
+  "emptyAction": "Spiele finden",
+  "factsIncomplete": "IGDB hat nicht geantwortet: Einige Durchschnittszeiten und Genres fehlen eventuell. Lade später neu.",
+  "hours": {
+    "title": "Gespielte Stunden",
+    "aria": "{{logged}} Stunden von dir eingetragen und {{estimated}} geschätzt",
+    "logged_one": "{{hours}} h von dir eingetragen, in {{count}} Spiel",
+    "logged_other": "{{hours}} h von dir eingetragen, in {{count}} Spielen",
+    "estimated_one": "{{hours}} h geschätzt nach IGDB-Durchschnitt, in {{count}} Spiel",
+    "estimated_other": "{{hours}} h geschätzt nach IGDB-Durchschnitt, in {{count}} Spielen",
+    "missing_one": "{{count}} Spiel ohne Stunden (laufend, pausiert, abgebrochen oder ohne Durchschnitt)",
+    "missing_other": "{{count}} Spiele ohne Stunden (laufend, pausiert, abgebrochen oder ohne Durchschnitt)"
+  },
+  "shelf": {
+    "title": "Dein Regal",
+    "games_one": "{{count}} Spiel",
+    "games_other": "{{count}} Spiele"
+  },
+  "years": {
+    "title": "Abgeschlossen pro Jahr",
+    "count_one": "{{count}} Spiel abgeschlossen",
+    "count_other": "{{count}} Spiele abgeschlossen",
+    "empty": "Du hast noch keine Spiele abgeschlossen."
+  },
+  "rating": {
+    "title": "Deine Bewertungen",
+    "average_one": "Durchschnitt {{average}} über {{count}} Spiel",
+    "average_other": "Durchschnitt {{average}} über {{count}} Spiele",
+    "count_one": "{{count}} Spiel mit {{rating}} bewertet",
+    "count_other": "{{count}} Spiele mit {{rating}} bewertet",
+    "empty": "Du hast noch keine Spiele bewertet."
+  },
+  "genres": {
+    "title": "Deine meistgespielten Genres",
+    "empty": "Noch keine Genres."
+  },
+  "mostPlayed": {
+    "title": "Die meisten Stunden",
+    "estimated": "geschätzt",
+    "empty": "Noch keine Stunden zum Anzeigen."
+  },
+  "topRated": {
+    "title": "Am besten bewertet"
+  },
+  "note": "Geschätzte Stunden sind IGDB-Spielerdurchschnitte, die verwendet werden, wenn du die Stunden eines abgeschlossenen Spiels nicht eingetragen hast.",
+  "noteLink": "Wie sie berechnet werden",
+  "summary": {
+    "title": "Übersicht",
+    "hours": "Gespielte Stunden",
+    "hoursNote": "davon {{hours}} h geschätzt",
+    "hoursAllLogged": "alle von dir eingetragen",
+    "games": "Spiele im Regal",
+    "gamesNote_one": "{{count}} laufend",
+    "gamesNote_other": "{{count}} laufend",
+    "finished": "Abgeschlossen",
+    "finishedNote": "{{rate}} % der Spiele, die du nicht mehr spielst",
+    "noneFinished": "noch keine",
+    "backlog": "Bis deine Liste leer ist",
+    "backlogNote_one": "{{count}} Spiel als „Später“ markiert",
+    "backlogNote_other": "{{count}} Spiele als „Später“ markiert"
+  },
+  "platforms": {
+    "title": "Wo du spielst",
+    "empty": "Noch keine Plattformen. Gib auf jeder Spielseite an, wo du es gespielt hast."
+  },
+  "activity": {
+    "title": "Aktivität",
+    "metricLabel": "Anzeigen",
+    "periodLabel": "Zeitraum",
+    "metric": {
+      "finished": "Abgeschlossen",
+      "started": "Begonnen",
+      "added": "Hinzugefügt"
+    },
+    "period": {
+      "month": "Nach Monat",
+      "year": "Nach Jahr"
+    },
+    "prevYear": "Vorheriges Jahr",
+    "nextYear": "Nächstes Jahr",
+    "inYear": "{{count}} in {{year}}",
+    "inTotal": "{{count}} insgesamt",
+    "empty": {
+      "finished": "Du hast noch keine Spiele abgeschlossen.",
+      "started": "Noch keine Startdaten. Füge sie auf der Seite jedes Spiels hinzu.",
+      "added": "Noch keine Spiele im Regal."
+    },
+    "emptyYear": "Nichts in {{year}}.",
+    "note": {
+      "finished": "Zählt das Enddatum jedes Spiels oder, falls keins vorhanden ist, den Tag, an dem es gespeichert wurde.",
+      "started": "Zählt das Startdatum, das du bei jedem Spiel eingetragen hast.",
+      "added": "Zählt den Tag, an dem jedes Spiel ins Regal kam."
+    }
+  }
+}

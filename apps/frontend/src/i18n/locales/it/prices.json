@@ -1,0 +1,92 @@
+{
+  "title": "Prezzi",
+  "intro": "Segui il prezzo dei giochi che vuoi e ricevi un avviso quando scendono: sul sito e, con l’app Android, sul telefono.",
+  "checkedEvery_one": "Controllato ogni ora",
+  "checkedEvery_other": "Controllato ogni {{count}} ore",
+  "lastCheck": "Ultimo controllo: {{date}}",
+  "loading": "Caricamento…",
+  "off": "I prezzi sono disattivati in questa installazione.",
+  "offAdmin": "Attiva in Amministrazione",
+  "free": "Gratis",
+  "lowestNow": "Minimo storico",
+  "lowestWas": "Minimo: {{price}}",
+  "lowest": "Minimo storico",
+  "atShop": "su {{shop}}",
+  "notSold": "Non in vendita nei negozi coperti",
+  "searching": "Ancora alla ricerca nei negozi",
+  "follow": "Segui il prezzo",
+  "unfollow": "Smetti di seguire",
+  "followed": "Stai seguendo il prezzo di {{name}}.",
+  "alertSaved": "Avviso per {{name}} salvato.",
+  "source": {
+    "from": "Prezzi da",
+    "itad": ", in {{currency}}, da decine di negozi.",
+    "cheapshark": ", in dollari USA, solo negozi PC."
+  },
+  "target": {
+    "anySale": "Qualsiasi sconto",
+    "below": "Sotto {{price}}",
+    "reached": "Obiettivo raggiunto",
+    "onSale": "In sconto"
+  },
+  "editor": {
+    "when": "Avvisami",
+    "anySale": "quando è in sconto",
+    "below": "quando costa al massimo",
+    "target": "Prezzo obiettivo",
+    "follow": "Segui",
+    "save": "Salva",
+    "cancel": "Annulla"
+  },
+  "alerts": {
+    "title": "Avvisi",
+    "empty": "Ancora nessun avviso. Quando un gioco che segui cala di prezzo, compare qui."
+  },
+  "alert": {
+    "drop": "sceso a {{price}}",
+    "dropAt": "sceso a {{price}} su {{shop}}",
+    "lowest": "minimo storico",
+    "open": "Apri il negozio",
+    "clear": "Cancella avvisi"
+  },
+  "phone": {
+    "title": "Avvisi sul telefono",
+    "browser": "Con l’app Android, ogni avviso arriva come notifica.",
+    "getApp": "Scarica l’app",
+    "oldApp": "Questa versione dell’app non può ancora ricevere avvisi.",
+    "update": "Aggiorna l’app",
+    "on": "Attivo: questo telefono riceve una notifica per ogni avviso.",
+    "off": "Disattivato. Attivalo per ricevere gli avvisi come notifiche.",
+    "blocked": "Android sta bloccando le notifiche dell’app.",
+    "openSettings": "Apri le impostazioni"
+  },
+  "watching": {
+    "title": "Seguiti",
+    "empty": "Non segui ancora nessun gioco. Usa “Segui il prezzo” nella pagina di un gioco o nella tua lista da giocare qui sotto."
+  },
+  "backlog": {
+    "title": "Nella tua lista da giocare",
+    "intro": "Il prezzo di oggi dei giochi che hai in “Da giocare”.",
+    "empty": "La tua lista da giocare è vuota.",
+    "allFollowed": "Segui già il prezzo di tutti i giochi della tua lista da giocare."
+  },
+  "featured": {
+    "title": "Offerte in evidenza",
+    "find": "Trova nel Vault"
+  },
+  "game": {
+    "title": "Prezzi",
+    "notSold": "Non abbiamo trovato questo gioco in vendita nei negozi coperti.",
+    "lowest": "Minimo storico: {{price}}",
+    "allShops": "Vedi tutti i {{count}} negozi",
+    "fewerShops": "Vedi meno negozi",
+    "historyLabel": "Miglior prezzo nel tempo, tra {{min}} e {{max}}",
+    "since": "Dal {{date}}",
+    "range": "Da {{min}} a {{max}}",
+    "follow": "Segui il prezzo",
+    "followingSale": "Seguito: avvisi per qualsiasi sconto",
+    "followingTarget": "Seguito: avvisi sotto {{price}}",
+    "change": "Modifica",
+    "allPrices": "Tutti i prezzi"
+  }
+}

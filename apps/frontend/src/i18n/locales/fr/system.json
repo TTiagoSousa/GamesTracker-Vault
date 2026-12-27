@@ -1,0 +1,67 @@
+{
+  "card": {
+    "title": "Version",
+    "seeVersions": "Voir les versions",
+    "checking": "vérification…",
+    "installed": "Installée",
+    "latest": "Dernière version",
+    "noReleases": "aucune version publiée",
+    "offline": "dépôt inaccessible",
+    "status": "État",
+    "updates_one": "{{count}} mise à jour",
+    "updates_other": "{{count}} mises à jour",
+    "upToDate": "À jour",
+    "canSkip": "vous pouvez passer directement à la dernière",
+    "nothingToInstall": "rien à installer",
+    "whatsNew": "Nouveautés de la {{version}}",
+    "updateTo": "Mettre à jour vers la {{version}}",
+    "serverOnly": "Les mises à jour depuis l’application ne fonctionnent qu’avec l’installation serveur.",
+    "docker": "Sous Docker, mettez à jour en récupérant la nouvelle image : docker compose pull && docker compose up -d"
+  },
+  "versions": {
+    "title": "Versions",
+    "back": "Administration",
+    "refresh": "Rechercher des mises à jour",
+    "searching": "vérification…",
+    "installed": "Installée",
+    "offline": "dépôt inaccessible — la liste n’est peut-être pas à jour",
+    "serverOnly": "les mises à jour depuis l’application ne fonctionnent qu’avec l’installation serveur",
+    "docker": "sous Docker : docker compose pull && docker compose up -d",
+    "empty": "Aucune version publiée pour l’instant.",
+    "badgeInstalled": "Installée",
+    "badgeNew": "Nouvelle",
+    "install": "Mettre à jour vers celle-ci"
+  },
+  "notes": {
+    "features": "Nouvelles fonctionnalités",
+    "fixes": "Corrections",
+    "improvements": "Améliorations",
+    "other": "Autres",
+    "more": "+ {{count}} de plus",
+    "empty": "Aucune note pour cette version."
+  },
+  "update": {
+    "title": "Mettre à jour GamesTracker Vault",
+    "steps": {
+      "fetch": "Télécharger la version",
+      "build": "Installer les dépendances et compiler",
+      "migrate": "Mettre à jour la base de données",
+      "publish": "Publier le frontend",
+      "configure": "Mettre à jour les services",
+      "restart": "Redémarrer le backend"
+    },
+    "headline": {
+      "running": "Mise à jour de {{from}} vers {{to}}…",
+      "queued": "En attente du démarrage du serveur…",
+      "restarting": "Le backend redémarre…",
+      "done": "Mis à jour vers {{to}}. Rechargement…",
+      "failed": "La mise à jour a échoué"
+    },
+    "previousStillRunning": "La version précédente fonctionne toujours.",
+    "unknownError": "Erreur inconnue.",
+    "showLog": "Afficher les détails",
+    "hideLog": "Masquer les détails",
+    "reloadNow": "Recharger maintenant",
+    "updating": "Mise à jour…"
+  }
+}

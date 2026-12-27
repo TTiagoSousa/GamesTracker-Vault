@@ -10,6 +10,6 @@
 
 - [ ] Targets `develop`, with Conventional Commit messages (`feat(library): …`)
 - [ ] `npm run lint` and `npm test` pass
-- [ ] New interface text is in all three languages (en, pt-PT, es)
+- [ ] New interface text is in all six languages (pt-PT, en, es, fr, de, it)
 - [ ] Database changes come with a Prisma migration
 - [ ] Docs updated (API, configuration, install) when behaviour changed

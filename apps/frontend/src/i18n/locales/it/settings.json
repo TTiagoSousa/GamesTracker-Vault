@@ -1,0 +1,84 @@
+{
+  "title": "Impostazioni",
+  "theme": {
+    "title": "Tema",
+    "description": "Giorno, notte o automatico.",
+    "dark": {
+      "name": "Notte",
+      "hint": "Il vault di notte"
+    },
+    "light": {
+      "name": "Giorno",
+      "hint": "Lo stesso stile, alla luce del giorno"
+    },
+    "auto": {
+      "name": "Automatico",
+      "hint": "Notte dalle 20 alle 7"
+    }
+  },
+  "language": {
+    "title": "Lingua",
+    "description": "Salvata in questo browser."
+  },
+  "sections": {
+    "appearance": "Aspetto",
+    "account": "Account",
+    "assistant": "Assistente",
+    "api": "API"
+  },
+  "account": {
+    "usernameTitle": "Nome",
+    "usernameDescription": "Lettere, numeri, punto, trattino e trattino basso.",
+    "username": "Nome utente",
+    "saveUsername": "Salva nome",
+    "usernameSaved": "Nome cambiato",
+    "passwordTitle": "Password",
+    "passwordDescription": "Scrivi quella attuale e due volte quella nuova.",
+    "currentPassword": "Password attuale",
+    "newPassword": "Nuova password",
+    "confirmPassword": "Ripeti la nuova password",
+    "savePassword": "Cambia password",
+    "passwordSaved": "Password cambiata",
+    "saving": "Salvataggio…",
+    "showPasswords": "Mostra password",
+    "hidePasswords": "Nascondi password",
+    "ruleLength_one": "Almeno {{count}} carattere",
+    "ruleLength_other": "Almeno {{count}} caratteri",
+    "ruleMatch": "Le due nuove password coincidono"
+  },
+  "api": {
+    "description": "Per permettere ad altri programmi (MyHomeLab, script, Home Assistant) di usare l’API a nome tuo.",
+    "docs": "Leggi la documentazione dell’API",
+    "newTitle": "Nuovo token",
+    "newDescription": "Il token viene mostrato una sola volta, subito dopo averlo creato.",
+    "name": "Nome",
+    "namePlaceholder": "Backup di MyHomeLab",
+    "expiry": "Scade",
+    "expiryNever": "Mai",
+    "expiryDays_one": "Tra {{count}} giorno",
+    "expiryDays_other": "Tra {{count}} giorni",
+    "readOnly": "Sola lettura.",
+    "readOnlyHint": "Legge giochi, versione e backup, ma non modifica niente.",
+    "create": "Crea token",
+    "creating": "Creazione…",
+    "createdTitle": "Copia il token ora",
+    "createdHint": "Per sicurezza non lo vedrai più. Se lo perdi, revocalo e creane un altro. Invialo nell’header Authorization: Bearer <token>.",
+    "createdDone": "L’ho copiato",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "listTitle": "I tuoi token",
+    "empty": "Non hai ancora creato nessun token.",
+    "badgeReadOnly": "Sola lettura",
+    "badgeFull": "Accesso completo",
+    "badgeExpired": "Scaduto",
+    "createdAt": "Creato {{date}}",
+    "lastUsed": "Ultimo uso {{date}}",
+    "neverUsed": "Mai usato",
+    "expiresAt": "Scade {{date}}",
+    "expiredAt": "Scaduto {{date}}",
+    "noExpiry": "Non scade",
+    "revoke": "Revoca",
+    "confirmRevoke": "Revoca token",
+    "revoked": "Token revocato"
+  }
+}

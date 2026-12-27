@@ -1,0 +1,15 @@
+{
+  "dropdown": {
+    "searchPlaceholder": "Suchen...",
+    "noResults": "Keine Ergebnisse"
+  },
+  "alert": {
+    "labels": {
+      "success": "Erfolg",
+      "error": "Fehler",
+      "warning": "Warnung",
+      "info": "Info"
+    },
+    "close": "Schließen"
+  }
+}

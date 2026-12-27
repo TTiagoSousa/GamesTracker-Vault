@@ -13,6 +13,9 @@ export const LANGUAGES = [
   { code: 'pt-PT', name: 'Português', region: 'Portugal' },
   { code: 'en', name: 'English', region: 'International' },
   { code: 'es', name: 'Español', region: 'España' },
+  { code: 'fr', name: 'Français', region: 'France' },
+  { code: 'de', name: 'Deutsch', region: 'Deutschland' },
+  { code: 'it', name: 'Italiano', region: 'Italia' },
 ] as const;
 
 export type LanguageCode = (typeof LANGUAGES)[number]['code'];
@@ -37,7 +40,8 @@ for (const [path, data] of Object.entries(files)) {
 const isLanguage = (value: string | null | undefined): value is LanguageCode =>
   LANGUAGES.some((l) => l.code === value);
 
-// Stored choice; otherwise the browser's (pt-BR/pt → pt-PT, es-* → es, rest → en).
+// Stored choice; otherwise the browser's (pt-BR/pt → pt-PT, es-* → es, fr-*, de-*, it-* to
+// theirs, the rest → en).
 const initialLanguage = (): LanguageCode => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -47,7 +51,9 @@ const initialLanguage = (): LanguageCode => {
   }
   const browser = (navigator.language || '').toLowerCase();
   if (browser.startsWith('pt')) return 'pt-PT';
-  if (browser.startsWith('es')) return 'es';
+  for (const code of ['es', 'fr', 'de', 'it'] as const) {
+    if (browser.startsWith(code)) return code;
+  }
   if (browser) return 'en';
   return DEFAULT_LANGUAGE;
 };
@@ -82,6 +88,9 @@ export const dateLocale = (): string => {
   const language = currentLanguage();
   if (language === 'en') return 'en-GB';
   if (language === 'es') return 'es-ES';
+  if (language === 'fr') return 'fr-FR';
+  if (language === 'de') return 'de-DE';
+  if (language === 'it') return 'it-IT';
   return 'pt-PT';
 };
 

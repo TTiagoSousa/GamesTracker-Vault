@@ -1,0 +1,24 @@
+{
+  "actions": {
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "save": "Salva",
+    "create": "Crea",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "back": "Indietro",
+    "confirm": "Conferma",
+    "retry": "Riprova"
+  },
+  "state": {
+    "loading": "caricamento…",
+    "saving": "salvataggio…",
+    "empty": "(vuoto)"
+  },
+  "errors": {
+    "generic": "Qualcosa è andato storto.",
+    "pageTitle": "Questa pagina non ha funzionato",
+    "pageText": "Qualcosa è andato storto nel mostrare questa pagina. Il resto dell’app funziona ancora.",
+    "retry": "Riprova"
+  }
+}

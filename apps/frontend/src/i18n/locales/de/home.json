@@ -1,0 +1,47 @@
+{
+  "title": "Startseite",
+  "greeting": "Hallo, {{name}}",
+  "empty": {
+    "description": "Such oben mit der Lupe nach Spielen und füge sie deinem Regal hinzu."
+  },
+  "count_one": "{{count}} Spiel",
+  "count_other": "{{count}} Spiele",
+  "loadFailed": "Dein Regal konnte nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen.",
+  "shelves": {
+    "playing": "Spiele ich",
+    "done": "Abgeschlossen",
+    "later": "Als Nächstes",
+    "dropped": "Abgebrochen"
+  },
+  "emptyShelf": {
+    "playing": "Nichts läuft gerade. Wähle auf einer Spielseite „Spiele ich“.",
+    "done": "Noch nichts abgeschlossen.",
+    "later": "Die Liste ist leer. Sammle hier mit „Später“ die Spiele, die du spielen willst.",
+    "dropped": "Keine abgebrochenen Spiele."
+  },
+  "hours": "{{hours}} h",
+  "random": {
+    "title": "Weißt du nicht, was du spielen sollst?",
+    "description": "Nimm eins aus deiner Liste oder entdecke ein gut bewertetes.",
+    "fromList_one": "Aus meiner Liste ({{count}})",
+    "fromList_other": "Aus meiner Liste ({{count}})",
+    "discover": "Etwas Neues entdecken",
+    "searching": "Wird gesucht…",
+    "placeholder": "Wähle eine der Optionen, und hier erscheint ein Spiel.",
+    "emptyList": "Deine Liste ist leer. Markiere Spiele als „Später“ oder entdecke ein neues.",
+    "source": {
+      "list": "Aus deiner Liste",
+      "discover": "Auf IGDB entdeckt"
+    },
+    "open": "Spiel öffnen",
+    "rating": "bewertet mit {{rating}}"
+  },
+  "spotlight": {
+    "label": "Im Fokus",
+    "open": "Spiel öffnen",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "goTo": "{{name}} anzeigen",
+    "rating": "{{rating}}/10"
+  }
+}

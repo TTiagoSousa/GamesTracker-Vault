@@ -267,9 +267,9 @@ Interface in **pt-PT** (source and fallback language), **en** and **es**, with
   `import.meta.glob`. Namespaces: `common`, `nav`, `auth`, `ui`, `home`, `search`,
   `game` (game page), `library` ("My shelf" panel and status names), `stats` (Stats),
   `assistant` (Assistant and `Ai_Card`), `help` (Help — each section's `body` is
-  Markdown), `settings`, `admin`, `system`. The three languages have the same keys. The
-  namespaces registered in i18next are the files that exist in `pt-PT` — a new namespace
-  only needs the file in the three languages.
+  Markdown), `settings`, `admin`, `system`. The six languages (pt-PT, en, es, fr, de, it) have the
+  same keys. The namespaces registered in i18next are the files that exist in `pt-PT` — a
+  new namespace only needs the file in the six languages.
 - Components: `const { t } = useTranslation('<ns>')`; keys from another namespace with
   `t('common:actions.close')`. Outside components (alerts in hooks):
   `i18n.t('<ns>:key')`. Plurals with `_one`/`_other` and `count` (e.g. `home:count_one` /

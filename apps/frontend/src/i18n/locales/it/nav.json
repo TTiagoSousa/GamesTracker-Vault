@@ -1,0 +1,24 @@
+{
+  "menu": {
+    "home": "Home",
+    "settings": "Impostazioni",
+    "admin": "Amministrazione",
+    "stats": "Statistiche",
+    "assistant": "Assistente",
+    "prices": "Prezzi"
+  },
+  "sidebar": {
+    "menu": "Menu",
+    "lightMode": "Modalità chiara",
+    "darkMode": "Modalità scura",
+    "logout": "Esci",
+    "search": "Cerca",
+    "account": "Il mio account",
+    "assistantKey": "Assistente (Claude)",
+    "help": "Aiuto",
+    "androidApp": "App Android",
+    "changeServer": "Cambia server"
+  },
+  "unreadAlerts_one": "{{count}} nuovo avviso",
+  "unreadAlerts_other": "{{count}} nuovi avvisi"
+}

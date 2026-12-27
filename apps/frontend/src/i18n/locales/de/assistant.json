@@ -1,0 +1,101 @@
+{
+  "title": "Assistent",
+  "intro": "Frag nach einem Spiel, einer Reihe oder einem Genre oder lass dir etwas empfehlen.",
+  "suggestions": {
+    "next": "Was soll ich als Nächstes spielen?",
+    "similar": "Empfiehl mir Spiele wie die, die ich mit 9 oder 10 bewertet habe.",
+    "backlog": "Mit welchem Spiel aus meinem Backlog soll ich anfangen?",
+    "short": "Schlag mir kurze Spiele unter 10 Stunden vor, die mir gefallen würden.",
+    "hidden": "Welche weniger bekannten Spiele passen zu meinem Geschmack?"
+  },
+  "placeholder": "Schreib deine Frage… (Enter sendet, Umschalt+Enter fügt eine Zeile hinzu)",
+  "send": "Senden",
+  "stop": "Stopp",
+  "thinking": "Denkt nach…",
+  "tools": {
+    "search_games": "Auf IGDB nach „{{query}}“ gesucht",
+    "get_game": "Spiel {{query}} auf IGDB geöffnet"
+  },
+  "history": {
+    "title": "Chats",
+    "loading": "Wird geladen…",
+    "empty": "Deine Chats werden hier gespeichert. Stell eine Frage, um einen zu beginnen.",
+    "confirm": "Diesen Chat löschen?",
+    "delete": "Löschen",
+    "deleteLabel": "Chat „{{title}}“ löschen",
+    "running": "Antwortet",
+    "now": "gerade eben",
+    "opening": "Chat wird geöffnet…",
+    "select": "Auswählen",
+    "selectAll": "Alle",
+    "selectNone": "Keine",
+    "selected_one": "{{count}} ausgewählt",
+    "selected_other": "{{count}} ausgewählt",
+    "confirmMany_one": "{{count}} Chat löschen? Das kann nicht rückgängig gemacht werden.",
+    "confirmMany_other": "{{count}} Chats löschen? Das kann nicht rückgängig gemacht werden."
+  },
+  "actions": {
+    "add": "Zum Regal hinzufügen",
+    "change": "Im Regal ändern",
+    "remove": "Aus dem Regal entfernen",
+    "fields": {
+      "status": "Status",
+      "rating": "Bewertung",
+      "hoursPlayed": "Stunden",
+      "platform": "Plattform"
+    },
+    "empty": "—",
+    "ratingValue": "{{value}}/10",
+    "hoursValue": "{{value}} h",
+    "confirm": "Bestätigen",
+    "confirming": "Wird gespeichert…",
+    "dismiss": "Verwerfen",
+    "done": "Erledigt: Dein Regal ist aktualisiert.",
+    "removed": "Erledigt: Es ist nicht mehr in deinem Regal.",
+    "dismissed": "Du hast diese Änderung verworfen.",
+    "failed": "Dein Regal konnte nicht geändert werden."
+  },
+  "errors": {
+    "generic": "Der Assistent konnte nicht antworten. Versuch es noch einmal.",
+    "network": "Die Verbindung zum Server ist während der Antwort abgebrochen. Versuch es noch einmal.",
+    "stopped": "Du hast die Antwort gestoppt.",
+    "settings": "Die Einstellungen des Assistenten konnten nicht gelesen werden. Lade die Seite neu.",
+    "interrupted": "Die Antwort wurde abgebrochen, weil der Server neu gestartet wurde. Frag noch einmal."
+  },
+  "setup": {
+    "title": "Verbinde dein Claude"
+  },
+  "side": {
+    "noKey": "Kein Schlüssel gespeichert",
+    "change": "In den Einstellungen ändern",
+    "newChat": "Neuer Chat",
+    "privacyTitle": "Was der Assistent liest",
+    "privacy": "Bei jeder Frage gehen der Chat und dein Regal mit deinem Schlüssel an Anthropic. Chats bleiben auf deinem Server, bis du sie löschst.",
+    "help": "So fügst du einen Schlüssel hinzu",
+    "suggestions": "Frag zum Beispiel"
+  },
+  "settings": {
+    "title": "Assistent (Claude)",
+    "description": "Du nutzt deinen eigenen Anthropic-Schlüssel. Er bleibt verschlüsselt auf dem Server.",
+    "connected": "Verbunden",
+    "notConfigured": "Nicht eingerichtet",
+    "provider": "Anbieter",
+    "apiKey": "API-Schlüssel",
+    "keyKept": "Gespeichert, endet auf {{hint}}. Leer lassen, um ihn zu behalten.",
+    "model": "Modell",
+    "loadModels": "Modelle meines Kontos laden",
+    "loadingModels": "Wird geladen…",
+    "modelsLoaded_one": "{{count}} Modell mit diesem Schlüssel verfügbar.",
+    "modelsLoaded_other": "{{count}} Modelle mit diesem Schlüssel verfügbar.",
+    "save": "Speichern",
+    "saving": "Wird getestet und gespeichert…",
+    "remove": "Schlüssel entfernen",
+    "confirmRemove": "Endgültig entfernen",
+    "cancel": "Abbrechen",
+    "saved": "Assistent eingerichtet",
+    "removed": "Schlüssel des Assistenten entfernt",
+    "help": "Noch keinen Schlüssel?",
+    "helpLink": "So erstellst du einen.",
+    "updatedAt": "Aktualisiert am {{date}}"
+  }
+}

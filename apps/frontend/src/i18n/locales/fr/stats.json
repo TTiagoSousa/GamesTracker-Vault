@@ -1,0 +1,99 @@
+{
+  "title": "Statistiques",
+  "loading": "Calcul des chiffres…",
+  "loadFailed": "Impossible de charger vos statistiques. Rechargez la page pour réessayer.",
+  "empty": "Votre étagère est vide. Dès que vous ajouterez des jeux, les chiffres apparaîtront ici.",
+  "emptyAction": "Trouver des jeux",
+  "factsIncomplete": "IGDB n’a pas répondu : certaines durées moyennes et certains genres peuvent manquer. Rechargez plus tard.",
+  "hours": {
+    "title": "Heures jouées",
+    "aria": "{{logged}} heures saisies par vous et {{estimated}} estimées",
+    "logged_one": "{{hours}} h saisies par vous, sur {{count}} jeu",
+    "logged_other": "{{hours}} h saisies par vous, sur {{count}} jeux",
+    "estimated_one": "{{hours}} h estimées à partir de la moyenne IGDB, sur {{count}} jeu",
+    "estimated_other": "{{hours}} h estimées à partir de la moyenne IGDB, sur {{count}} jeux",
+    "missing_one": "{{count}} jeu sans heures (en cours, en pause, abandonné ou sans moyenne)",
+    "missing_other": "{{count}} jeux sans heures (en cours, en pause, abandonnés ou sans moyenne)"
+  },
+  "shelf": {
+    "title": "Votre étagère",
+    "games_one": "{{count}} jeu",
+    "games_other": "{{count}} jeux"
+  },
+  "years": {
+    "title": "Terminés par année",
+    "count_one": "{{count}} jeu terminé",
+    "count_other": "{{count}} jeux terminés",
+    "empty": "Vous n’avez encore terminé aucun jeu."
+  },
+  "rating": {
+    "title": "Vos notes",
+    "average_one": "moyenne de {{average}} sur {{count}} jeu",
+    "average_other": "moyenne de {{average}} sur {{count}} jeux",
+    "count_one": "{{count}} jeu noté {{rating}}",
+    "count_other": "{{count}} jeux notés {{rating}}",
+    "empty": "Vous n’avez encore noté aucun jeu."
+  },
+  "genres": {
+    "title": "Vos genres les plus joués",
+    "empty": "Aucun genre pour l’instant."
+  },
+  "mostPlayed": {
+    "title": "Le plus d’heures",
+    "estimated": "estimé",
+    "empty": "Aucune heure à afficher pour l’instant."
+  },
+  "topRated": {
+    "title": "Les mieux notés"
+  },
+  "note": "Les heures estimées sont des moyennes des joueurs IGDB, utilisées quand vous n’avez pas saisi les heures d’un jeu terminé.",
+  "noteLink": "Comment elles sont calculées",
+  "summary": {
+    "title": "Résumé",
+    "hours": "Heures jouées",
+    "hoursNote": "dont {{hours}} h estimées",
+    "hoursAllLogged": "toutes saisies par vous",
+    "games": "Jeux sur l’étagère",
+    "gamesNote_one": "{{count}} en cours",
+    "gamesNote_other": "{{count}} en cours",
+    "finished": "Terminés",
+    "finishedNote": "{{rate}} % de ceux auxquels vous avez arrêté de jouer",
+    "noneFinished": "aucun pour l’instant",
+    "backlog": "Pour vider votre liste",
+    "backlogNote_one": "{{count}} jeu marqué « Plus tard »",
+    "backlogNote_other": "{{count}} jeux marqués « Plus tard »"
+  },
+  "platforms": {
+    "title": "Où vous jouez",
+    "empty": "Aucune plateforme pour l’instant. Sur la page de chaque jeu, indiquez où vous y avez joué."
+  },
+  "activity": {
+    "title": "Activité",
+    "metricLabel": "Afficher",
+    "periodLabel": "Période",
+    "metric": {
+      "finished": "Terminés",
+      "started": "Commencés",
+      "added": "Ajoutés"
+    },
+    "period": {
+      "month": "Par mois",
+      "year": "Par année"
+    },
+    "prevYear": "Année précédente",
+    "nextYear": "Année suivante",
+    "inYear": "{{count}} en {{year}}",
+    "inTotal": "{{count}} au total",
+    "empty": {
+      "finished": "Vous n’avez encore terminé aucun jeu.",
+      "started": "Aucune date de début pour l’instant. Ajoutez-les sur la page de chaque jeu.",
+      "added": "Aucun jeu sur l’étagère pour l’instant."
+    },
+    "emptyYear": "Rien en {{year}}.",
+    "note": {
+      "finished": "Compte la date de fin de chaque jeu, ou le jour où il a été enregistré s’il n’en a pas.",
+      "started": "Compte la date de début que vous avez indiquée pour chaque jeu.",
+      "added": "Compte le jour où chaque jeu a été ajouté à l’étagère."
+    }
+  }
+}

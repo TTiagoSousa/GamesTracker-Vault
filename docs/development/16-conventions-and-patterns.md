@@ -147,7 +147,7 @@ They receive `onClose` and `onSaved` (and, for editing, the record — like the 
 lives on. Delete confirmations are inline, in place of the buttons, not modals.
 
 ### Text
-No visible text written in JSX: a new key in the three languages, in the area's
+No visible text written in JSX: a new key in the six languages, in the area's
 namespace.
 
 ### Themes
@@ -270,7 +270,7 @@ Found while reading the code. None of this is broken; they're loose ends.
 - [ ] `npm test -w @gametracker/backend` passes
 - [ ] No new hex outside `Colors/Tokens.scss`
 - [ ] New endpoints registered in `Service/endPoints.ts` and in [06](./06-api-endpoints.md)
-- [ ] New texts in the three languages (`pt-PT`, `en`, `es`)
+- [ ] New texts in the six languages (`pt-PT`, `en`, `es`, `fr`, `de`, `it`)
 - [ ] New comments and docs in English; new comments explain the why
 - [ ] Touched the schema? Migration generated and `prisma generate` run
 - [ ] Touched `apps/android`? `npm run build:android` run (it bumps the version by itself) and the new APK, `android.json` and `gradle.properties` go in the same commit
