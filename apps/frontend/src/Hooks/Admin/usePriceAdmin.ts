@@ -78,11 +78,12 @@ export const usePriceAdmin = () => {
   const testKey = () =>
     run('test', async () => {
       const { data } = await http.post<TestResult>(End_Points.Integration_Itad_Test_Endpoint());
-      setAlert({
-        open: true,
-        message: data.ok ? i18n.t('admin:prices.testOk') : i18n.t(`admin:prices.testFail.${data.reason}`),
-        type: data.ok ? 'success' : 'error',
-      });
+      // `in` rather than `data.ok`: without strictNullChecks a boolean discriminant doesn't narrow.
+      setAlert(
+        'reason' in data
+          ? { open: true, message: i18n.t(`admin:prices.testFail.${data.reason}`), type: 'error' }
+          : { open: true, message: i18n.t('admin:prices.testOk'), type: 'success' },
+      );
     });
 
   const removeKey = () =>
