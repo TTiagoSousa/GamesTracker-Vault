@@ -56,7 +56,7 @@ const Android_Download = () => {
             </span>
           )}
         </div>
-        {/* From 1.1.0 the app updates itself; an older one only via the download */}
+        {/* The app updates itself; an older one without checkUpdate only via the download */}
         {bridge && canSelfUpdate && (
           <button
             type='button'

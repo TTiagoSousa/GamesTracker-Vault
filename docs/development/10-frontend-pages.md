@@ -591,14 +591,14 @@ section: the brand icon in an ultramarine square, a text and a button. Two forms
   `androidDownload.version`). It also reads `android.json`: if the `versionCode` there is
   greater than the bridge's `versionCode()` (0 in an app without it), it shows
   `androidDownload.updateAvailable` instead ("You have version X — Y is available"). The button depends on the app:
-  - with `checkUpdate` (1.1.0 or newer) — **Update app**
+  - with `checkUpdate` — **Update app**
     (`androidDownload.update`, solid button) when there is a new version, otherwise **Check for
     updates** (`androidDownload.checkUpdate`, ghost). Both call
     `checkUpdate()`, and the result appears in a native app dialog;
-  - without `checkUpdate` (1.0.0) and with a new version — the **Download APK** link to the APK
+  - without `checkUpdate` (an older app) and with a new version — the **Download APK** link to the APK
     on GitHub (`ANDROID_APK_REPO_URL`, new window): since it is another host, the
-    app opens it in the phone's browser, which downloads it (the 1.0.0 WebView does not
-    download files);
+    app opens it in the phone's browser, which downloads it (the WebView of an app without
+    `checkUpdate` does not download files);
   - without `checkUpdate` and without a new version — none.
 
   Next to it, always, the **Change server** link (`androidDownload.changeServer`,

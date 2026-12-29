@@ -1,14 +1,12 @@
-GamesTracker Vault 1.0.0 — the first public release
+GamesTracker Vault 1.0.0 — the first release
 
 ### Features
-- **open source**: the project is now GamesTracker Vault, under the GNU AGPL-3.0, at github.com/TTiagoSousa/GamesTracker-Vault-Selfhost
-- **docker**: an image for amd64 and arm64, a compose file with PostgreSQL and a one-command install script; the Versions page tells Docker installs when a new release is out
-- **android**: the app shares the server's version and warns when they no longer match; it accepts certificate authorities you install on the phone (servers with their own certificate); a build for F-Droid without self-update
-- **library**: a shelf per person with statuses, hours, dates, rating, notes and the platform you played on
-- **search**: the whole IGDB catalogue with filters, and a page for every game
-- **home**: a spotlight on what you are playing, shelves with arrows and a random pick
-- **stats**, the **assistant**, **backups**, the **API** with tokens, and three languages
-
-### Improvements
-- **docs**: guides for Docker, Proxmox, configuration, domains and HTTPS, the Android app, backups, updates and troubleshooting
-- **proxmox**: existing containers move to the new repository with one command (deploy/proxmox/switch-repo.sh), keeping all their data
+- **library**: a shelf per person with statuses (playing, paused, to play, finished, 100% and dropped), hours, dates, rating, notes and the platform you played on
+- **search**: the whole IGDB catalogue with filters, and a page for every game with artwork, screenshots, videos and time to beat
+- **home**: a spotlight on what you are playing, shelves on their own surfaces and a random pick
+- **stats**: hours, statuses, genres, years, platforms and ratings, plus your activity by month or by year
+- **prices**: the best price now, the other shops and the lowest ever, and alerts when a game you follow drops (IsThereAnyDeal or CheapShark)
+- **assistant** (optional): recommendations from your shelf, with each person's own Anthropic key and the chat history kept
+- **android**: an app connected to your server that updates itself, with price alerts as phone notifications
+- **self-hosting**: a Docker image for amd64 and arm64 with a one-command install, or a Proxmox container; updates from the app
+- **backups** on a schedule, a REST **API** with personal tokens, several users, and English, Portuguese and Spanish

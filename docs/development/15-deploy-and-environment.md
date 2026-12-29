@@ -24,7 +24,7 @@ matters for the code.
 
 | Script | Where it runs | What it does |
 |---|---|---|
-| `ct-create.sh` | Proxmox host | creates the CT, clones the repo and checks out the version (`VERSION`: `latest` = the most recent `vX.Y.Z` tag, the default; a tag such as `v1.1.0`; or the `staging`/`develop` branch for testing — `BRANCH` is still accepted; `REPO_TOKEN` for a private repo) into `/opt/gametracker` and calls `install.sh` |
+| `ct-create.sh` | Proxmox host | creates the CT, clones the repo and checks out the version (`VERSION`: `latest` = the most recent `vX.Y.Z` tag, the default; a tag such as `v1.0.0`; or the `staging`/`develop` branch for testing — `BRANCH` is still accepted; `REPO_TOKEN` for a private repo) into `/opt/gametracker` and calls `install.sh` |
 | `install.sh` | inside the CT | packages, Node, PostgreSQL, env, build, migrations, systemd, nginx, updater, backups, first user |
 | `update.sh` → `gametracker-update` | inside the CT | installs a release (or a branch): fetch, checkout, `npm ci`, build, migrations, frontend, units, nginx, restart; rollback on failure |
 | `config.sh` → `gametracker-config` | inside the CT | settings menu (↑/↓, Enter edits, Save writes and asks whether to restart); for now it only shows `FRONTEND_URL`; it doesn't show the database, `JWT_SECRET` or `TOKEN_ENCRYPTION_KEY`; `--raw` (or without `whiptail`) opens the file in nano and **refuses** to save if `TOKEN_ENCRYPTION_KEY` changed — it restores the previous file |

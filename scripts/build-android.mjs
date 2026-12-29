@@ -17,9 +17,9 @@
 //
 // The app has the same version as the server: APP_VERSION_NAME in apps/android/
 // gradle.properties, which the release script keeps equal to package.json. The version
-// code is derived from it (1.4.2 → 1004002), so each release is newer than the last.
+// code is derived from it (1.4.2 → 11004002), so each release is newer than the last.
 //   npm run build:android                      build the current version
-//   npm run build:android -- --version 1.1.0   set the version first
+//   npm run build:android -- --version 1.0.0   set the version first
 //
 // In CI (CI=true) the keystore must already exist: GAMETRACKER_KEYSTORE_PROPERTIES points
 // at its properties file. A new key is never generated there.
@@ -134,7 +134,9 @@ const versionName = /^APP_VERSION_NAME=(.*)$/m.exec(props)?.[1]?.trim();
 if (!versionName || !/^\d+\.\d+\.\d+$/.test(versionName)) fail(`APP_VERSION_NAME in ${propsFile} is not x.y.z.`);
 // Same formula as app/build.gradle
 const [major, minor, patch] = versionName.split('.').map(Number);
-const versionCode = major * 1000000 + minor * 1000 + patch;
+// Same formula as app/build.gradle (the offset keeps it above the builds from before the
+// version numbering restarted at 1.0.0).
+const versionCode = 10000000 + major * 1000000 + minor * 1000 + patch;
 console.log(`➜ Version ${versionName} (code ${versionCode})`);
 
 // --- build ----------------------------------------------------------------------------------

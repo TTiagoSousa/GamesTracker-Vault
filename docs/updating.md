@@ -34,22 +34,27 @@ releases are not offered.
 Installed apps offer the new APK by themselves when the server has it. See
 [android.md](./android.md#updates).
 
-## Moving from the old repository
+## Moving to the restarted versions
 
-Installs made before the project moved to `TTiagoSousa/GamesTracker-Vault-Selfhost` follow the old
-repository (`gametrackervault`, versions up to v1.6.0). The new repository starts again at
-**v1.0.0** with the same code and the same database, so those installs need one switch.
+The version numbering restarted at **v1.0.0** in December 2026: the earlier releases
+(up to v1.3.1, and the older `gametrackervault` repository up to v1.6.0) were removed. The
+code and the database carry on, but an install that already has one of those versions sees
+v1.0.0 as older, so it needs one switch.
 
-**Proxmox container** — inside it (`pct enter <CTID>`), as root:
+**Proxmox container**: inside it (`pct enter <CTID>`), as root:
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/proxmox/switch-repo.sh)"
 ```
 
-It makes a database backup, points `/opt/gametracker` at the new repository, removes the
-old version tags (otherwise v1.6.0 would look newer than v1.0.0) and installs the latest
-release. Data, settings and backups stay; if the update fails, the old repository is put
-back. From then on, `gametracker-update` and Admin → Versions work as before.
+It makes a database backup, points `/opt/gametracker` at this repository, removes the old
+version tags (otherwise they would look newer than v1.0.0) and installs the latest
+release. Data, settings and backups stay; if the update fails, the previous repository is
+put back. From then on, `gametracker-update` and Admin → Versions work as before.
 
-**Android app 1.2.0 or older** — it offers the new app (1.0.0, which is newer for Android
-despite the number) as soon as the server is updated.
+**Docker**: `latest` now points at the new release, so `docker compose pull && docker
+compose up -d` installs it. If `VERSION` in `.env` pins an old release, set it to `1.0.0`
+(or `latest`) first.
+
+**Android app**: it offers the new APK as soon as the server is updated; its version code
+is higher than the earlier builds despite the version number.

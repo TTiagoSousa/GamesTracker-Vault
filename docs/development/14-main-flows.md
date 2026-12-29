@@ -573,7 +573,7 @@ No connection
 Change server   (offline.html or the account menu, inside the app)
     GameTrackerApp.changeServer() → deletes server_url, clears history → setup.html
 
-Update the app   (since 1.1.0; 1.0.0 installs 1.1.0 by hand once)
+Update the app   (an older app without the Updater installs the new APK by hand once)
     MainActivity.onCreate / connect "ok" → Updater.check   (once per launch)
     Help → Android_Download → "Update app" / "Check for updates"
         → GameTrackerApp.checkUpdate() → manual Updater.check (always reports the result)

@@ -1,14 +1,12 @@
-GamesTracker Vault 1.0.0 — la primera versión pública
+GamesTracker Vault 1.0.0 — la primera versión
 
-### Features
-- **open source**: el proyecto pasa a llamarse GamesTracker Vault, con la licencia GNU AGPL-3.0, en github.com/TTiagoSousa/GamesTracker-Vault-Selfhost
-- **docker**: una imagen para amd64 y arm64, un archivo compose con PostgreSQL y un script de instalación en un solo comando; la página Versiones avisa a las instalaciones Docker cuando hay una versión nueva
-- **android**: la app tiene la misma versión que el servidor y avisa cuando dejan de coincidir; acepta las autoridades de certificados que instales en el móvil (servidores con certificado propio); una build para F-Droid sin actualización automática
-- **estantería**: una estantería por persona, con estados, horas, fechas, nota, apuntes y la plataforma en la que jugaste
-- **búsqueda**: todo el catálogo IGDB con filtros, y una página para cada juego
-- **inicio**: un destacado con lo que estás jugando, estanterías con flechas y un juego al azar
-- **estadísticas**, el **asistente**, las **copias de seguridad**, la **API** con tokens y tres idiomas
-
-### Improvements
-- **docs**: guías para Docker, Proxmox, configuración, dominios y HTTPS, la app Android, copias de seguridad, actualizaciones y solución de problemas
-- **proxmox**: los contenedores que ya existen pasan al repositorio nuevo con un comando (deploy/proxmox/switch-repo.sh), con todos sus datos
+### Funciones
+- **biblioteca**: una estantería por persona con estados (jugando, en pausa, por jugar, terminado, 100% y abandonado), horas, fechas, nota, apuntes y la plataforma en la que jugaste
+- **búsqueda**: todo el catálogo de IGDB con filtros, y una página para cada juego con arte, capturas, vídeos y tiempo para terminarlo
+- **inicio**: un destacado de lo que estás jugando, estanterías en superficies propias y una elección al azar
+- **estadísticas**: horas, estados, géneros, años, plataformas y notas, y tu actividad por mes o por año
+- **precios**: el mejor precio ahora, las otras tiendas y el mínimo histórico, y alertas cuando baja un juego que sigues (IsThereAnyDeal o CheapShark)
+- **asistente** (opcional): recomendaciones a partir de tu estantería, con la clave de Anthropic de cada persona y el historial de las conversaciones guardado
+- **android**: una app conectada a tu servidor que se actualiza sola, con las alertas de precio como notificaciones en el móvil
+- **alojamiento propio**: una imagen Docker para amd64 y arm64 con instalación en un solo comando, o un contenedor Proxmox; actualizaciones desde la app
+- **copias de seguridad** programadas, una **API** REST con tokens personales, varios usuarios, e inglés, portugués y español

@@ -90,7 +90,7 @@ if [ "${GAMETRACKER_STAGE:-1}" = 1 ]; then
   trap 'status failed fetch "Could not fetch or check out ${TARGET_LABEL} (see update.log)"' ERR
 
   msg "Fetching from origin…"
-  as_app git fetch --quiet --tags --force origin
+  as_app git fetch --quiet --tags --force --prune --prune-tags origin
   if [ "$TARGET" = latest ]; then
     TARGET="$(as_app git tag -l 'v*' --sort=-v:refname | head -1)"
     # No release yet: follow main.

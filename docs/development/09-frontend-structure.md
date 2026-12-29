@@ -177,8 +177,8 @@ The Android app (see [17](./17-android-app.md)) opens this same site in a WebVie
 
 - `isAndroidApp()` — the user agent contains `GameTrackerVaultApp` (the app appends
   ` GameTrackerVaultApp/<version> (Android)`).
-- `androidBridge()` — `window.GameTrackerApp` (`changeServer()`, `version()` and, since
-  app version 1.1.0, the optional `versionCode()` and `checkUpdate()`) only inside the
+- `androidBridge()` — `window.GameTrackerApp` (`changeServer()`, `version()` and the
+  optional `versionCode()` and `checkUpdate()`) only inside the
   app; `null` in the browser.
 - `ANDROID_APK_URL` (`/downloads/gametracker-vault.apk`), `ANDROID_INFO_URL`
   (`/downloads/android.json`) and the `AndroidApkInfo` type (`version`, `versionCode`,

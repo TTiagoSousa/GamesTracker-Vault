@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Moves an existing Proxmox install to the GamesTracker-Vault repository and installs its
-# latest release. For containers created before the project moved (they follow
-# TTiagoSousa/gametrackervault, whose versions went up to v1.6.0; the new repository
-# starts again at v1.0.0 with the same code and the same database).
+# Points an existing Proxmox install at the GamesTracker-Vault-Selfhost repository, drops
+# its old version tags and installs the latest release. For containers that follow an
+# older repository, or that ran a release from before the version numbering restarted at
+# v1.0.0 (a local v1.3.1 tag would otherwise look newer than the new v1.0.0). The code
+# and the database carry on as they are.
 #
 # Inside the container, as root (pct enter <CTID>):
 #
 #   bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/proxmox/switch-repo.sh)"
 #
 # What it does: a database backup, points /opt/gametracker at the new repository, drops
-# the old version tags (otherwise v1.6.0 would look newer than v1.0.0) and runs
+# the old version tags (otherwise they would look newer than v1.0.0) and runs
 # gametracker-update to the latest release. Data, settings (/etc/gametracker) and backups
 # stay. The database migrations are the same, so nothing in the database changes.
 # If the update fails, the old repository and its tags are put back.

@@ -13,7 +13,7 @@
 #   BRIDGE NET_MODE (dhcp|static) IP (e.g. 192.168.1.50/24) GATEWAY VLAN DNS
 #   ONBOOT (1|0) VERSION REPO_URL REPO_TOKEN APP_URL ADMIN_USERNAME ADMIN_PASSWORD
 # VERSION is "latest" (the newest vX.Y.Z release, default), a release such as
-# "v1.1.0", or a branch to test ("staging", "develop"). BRANCH is still accepted.
+# "v1.0.0", or a branch to test ("staging", "develop"). BRANCH is still accepted.
 # The check_* validators are only called indirectly, through ask().
 # shellcheck disable=SC2329
 set -euo pipefail

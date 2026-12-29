@@ -13,10 +13,11 @@ if (keystorePath && file(keystorePath).exists()) {
 
 // The app shares the server's version (gradle.properties, kept in sync with package.json
 // by the release script). The version code follows from it, so every release is newer
-// than the one before: 1.4.2 → 1004002.
+// than the one before: 1.4.2 → 11004002. The 10000000 offset keeps it above the builds
+// made before the version numbering restarted at 1.0.0, so phones still update.
 def appVersion = project.property('APP_VERSION_NAME').toString()
 def versionParts = appVersion.tokenize('.').collect { it as int }
-def appVersionCode = versionParts[0] * 1000000 + versionParts[1] * 1000 + versionParts[2]
+def appVersionCode = 10000000 + versionParts[0] * 1000000 + versionParts[1] * 1000 + versionParts[2]
 
 android {
     namespace 'me.homesousa.gametracker'

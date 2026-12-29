@@ -1,15 +1,14 @@
 /**
  * The Android app opens this same site in a WebView: it appends "GameTrackerVaultApp" to the
- * user agent and exposes window.GameTrackerApp (change server, version and, since
- * 1.1.0, check for updates). The newer functions are optional: an older app
- * doesn't have them.
+ * user agent and exposes window.GameTrackerApp (change server, version and check for
+ * updates). The newer functions are optional: an older app doesn't have them.
  */
 interface AndroidBridge {
   changeServer(): void;
   version(): string;
   versionCode?: () => number;
   checkUpdate?: () => void;
-  // Since 1.2.0: price alerts as phone notifications. The app keeps a read-only token
+  // Price alerts as phone notifications. The app keeps a read-only token
   // and asks the server for new notifications in the background.
   enableAlerts?: (apiUrl: string, token: string, tokenId: string, afterId: number) => void;
   disableAlerts?: () => void;
