@@ -6,10 +6,12 @@
 O que estás a jogar, o que acabaste, o que largaste e o que vem a seguir — com horas,
 datas, notas, a plataforma onde jogaste e estatísticas, para toda a gente lá de casa.
 
-[![Release](https://img.shields.io/github/v/release/TTiagoSousa/GamesTracker-Vault?sort=semver)](https://github.com/TTiagoSousa/GamesTracker-Vault/releases)
-[![CI](https://github.com/TTiagoSousa/GamesTracker-Vault/actions/workflows/ci.yml/badge.svg)](https://github.com/TTiagoSousa/GamesTracker-Vault/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/TTiagoSousa/GamesTracker-Vault-Selfhost?sort=semver)](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/releases)
+[![CI](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/actions/workflows/ci.yml/badge.svg)](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/actions/workflows/ci.yml)
 [![Licença: AGPL-3.0](https://img.shields.io/badge/licen%C3%A7a-AGPL--3.0-blue)](./LICENSE)
-[![Imagem Docker](https://img.shields.io/badge/ghcr.io-gamestracker--vault-2496ED?logo=docker&logoColor=white)](https://github.com/TTiagoSousa/GamesTracker-Vault/pkgs/container/gamestracker-vault)
+[![Imagem Docker](https://img.shields.io/badge/ghcr.io-gamestracker--vault-2496ED?logo=docker&logoColor=white)](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/pkgs/container/gamestracker-vault)
+
+<a href="https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/releases/latest/download/gamestracker-vault.apk"><img src="https://img.shields.io/badge/Descarregar%20a%20app%20Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Descarregar a app Android"></a>
 
 *[English](./README.md)*
 
@@ -29,9 +31,14 @@ datas, notas, a plataforma onde jogaste e estatísticas, para toda a gente lá d
   prateleiras que andam com setas e um jogo ao calhas quando não te decides.
 - **Estatísticas**: horas, jogos por estado, género, ano e plataforma, e as tuas notas —
   com os tempos médios do IGDB onde não registaste horas.
+- **Preços**: segue o preço de um jogo em qualquer promoção ou abaixo de um preço que
+  escolhes, vê o melhor preço agora, o mínimo de sempre e as outras lojas, e recebe um
+  alerta por cada descida — também como notificação no telemóvel. Da IsThereAnyDeal (chave
+  grátis, dezenas de lojas na tua moeda) ou da CheapShark (sem chave, lojas de PC).
 - **Assistente** (opcional): pergunta sobre jogos e recebe recomendações com base na tua
   estante. Cada pessoa usa a sua chave da Anthropic.
-- **App Android** ligada ao teu servidor, que se atualiza sozinha.
+- **App Android** ligada ao teu servidor, que se atualiza sozinha
+  ([descarregar a APK](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/releases/latest/download/gamestracker-vault.apk)).
 - **Vários utilizadores**, criados pelo administrador; português, inglês e espanhol; tema
   de noite e de dia; feito também para o telemóvel.
 - **Backups** à hora que escolheres, para qualquer pasta, com download pelo browser.
@@ -79,7 +86,7 @@ datas, notas, a plataforma onde jogaste e estatísticas, para toda a gente lá d
 ### Docker
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/docker/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/docker/install.sh | bash
 ```
 
 Cria a pasta `./gamestracker-vault` com o ficheiro compose e um `.env` com segredos
@@ -88,8 +95,8 @@ Se preferires fazer à mão:
 
 ```bash
 mkdir gamestracker-vault && cd gamestracker-vault
-curl -fsSLO https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/docker/docker-compose.yml
-curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/docker/.env.example -o .env
+curl -fsSLO https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/docker/docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/docker/.env.example -o .env
 nano .env                  # preenche os três segredos e a password do admin
 docker compose up -d       # depois abre http://<máquina>:8080
 ```
@@ -101,7 +108,7 @@ Imagens para amd64 e arm64. Detalhes (em inglês): [docs/install-docker.md](./do
 Na shell do anfitrião Proxmox:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/proxmox/ct-create.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/proxmox/ct-create.sh)"
 ```
 
 Cria um container Debian 13 com PostgreSQL, Node e nginx e instala a versão mais recente
@@ -127,8 +134,10 @@ A página **Ajuda** da app explica cada passo.
 
 ## App Android
 
-Descarrega a APK do teu servidor (**Ajuda → App Android**) ou da
-[última versão](https://github.com/TTiagoSousa/GamesTracker-Vault/releases/latest),
+<a href="https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/releases/latest/download/gamestracker-vault.apk"><img src="https://img.shields.io/badge/Descarregar%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Descarregar APK"></a>
+
+Descarrega a APK aqui em cima (sempre a versão mais recente), do teu servidor (**Ajuda →
+App Android**) ou da [última versão](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/releases/latest),
 instala-a e escreve o endereço do teu servidor. Android 8 ou mais recente. HTTPS,
 certificados próprios e atualizações: [docs/android.md](./docs/android.md).
 
@@ -155,7 +164,8 @@ dados.
 **O que sai do meu servidor?** Os pedidos ao IGDB (feitos pelo servidor), as capas e os
 vídeos (carregados pelo browser a partir do IGDB e do YouTube), as mensagens do
 assistente de quem o configurar (enviadas à Anthropic com a chave dessa pessoa, incluindo
-a estante dela) e — no Docker — a consulta da lista de versões no GitHub. Mais nada, e sem
+a estante dela), a consulta dos preços dos jogos que segues (à IsThereAnyDeal ou à
+CheapShark, feita pelo servidor) e — no Docker — a consulta da lista de versões no GitHub. Mais nada, e sem
 analytics.
 
 **Custa alguma coisa?** Não. A chave do IGDB é gratuita. O assistente usa a conta Anthropic
@@ -176,9 +186,9 @@ Ideias em cima da mesa, não promessas:
 - importar de CSV e de outros trackers;
 - a app Android no F-Droid (a build `fdroid` já existe);
 - listas e coleções para além dos estados;
-- mais gráficos nas estatísticas (por mês, por plataforma ao longo do tempo).
+- mais gráficos nas estatísticas (por plataforma ao longo do tempo).
 
-Sugestões são bem-vindas nas [issues](https://github.com/TTiagoSousa/GamesTracker-Vault/issues).
+Sugestões são bem-vindas nas [issues](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/issues).
 
 ## Desenvolvimento
 

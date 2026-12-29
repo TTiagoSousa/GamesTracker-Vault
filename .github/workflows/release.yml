@@ -3,6 +3,7 @@
 #      (ghcr.io/<owner>/gamestracker-vault: X.Y.Z, X.Y, X and latest)
 #   2. The signed Android APK of that version
 #   3. The GitHub release, with the notes from releases/<tag>/en.md and the APK attached
+#      (versioned name, plus gamestracker-vault.apk for the README's "latest" link)
 #
 # Signing the APK needs these repository secrets (Settings → Secrets and variables →
 # Actions). Without them, the release attaches the APK committed in the repository.
@@ -149,5 +150,8 @@ jobs:
             echo "- Proxmox: \`gametracker-update\` in the container, or Admin → Versions in the app"
             echo "- Android: the attached APK; installed apps offer the update by themselves"
           } >> body.md
-          gh release create "$tag" "gamestracker-vault-$tag.apk" \
+          # The same APK under a fixed name, so releases/latest/download/gamestracker-vault.apk
+          # (the README's download button) always points at the newest one
+          cp "gamestracker-vault-$tag.apk" gamestracker-vault.apk
+          gh release create "$tag" "gamestracker-vault-$tag.apk" gamestracker-vault.apk \
             --title "$tag · $title" --notes-file body.md --verify-tag

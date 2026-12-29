@@ -178,7 +178,7 @@ class in the avatar menu) — no `matchMedia` in JavaScript.
 
 ## Git
 
-A single repository (monorepo, public on GitHub: `TTiagoSousa/GamesTracker-Vault`). Branches
+A single repository (monorepo, public on GitHub: `TTiagoSousa/GamesTracker-Vault-Selfhost`). Branches
 `develop` → `staging` → `main`; releases are annotated `vX.Y.Z` tags on `main` (see
 [15](./15-deploy-and-environment.md)). Backend, frontend, Android app (`apps/android`,
 with the APK in `apps/frontend/public/downloads/`), `packages/shared`, `deploy/proxmox`,

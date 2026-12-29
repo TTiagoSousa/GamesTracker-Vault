@@ -76,7 +76,7 @@ ENV NODE_ENV=production \
 
 LABEL org.opencontainers.image.title="GamesTracker Vault" \
       org.opencontainers.image.description="Self-hosted game tracker: server, web app and Android client." \
-      org.opencontainers.image.source="https://github.com/TTiagoSousa/GamesTracker-Vault" \
+      org.opencontainers.image.source="https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.version="${APP_VERSION}"
 

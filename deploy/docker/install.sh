@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # GamesTracker Vault — install or update with Docker, in one command:
 #
-#   curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/docker/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/docker/install.sh | bash
 #
 # Creates a folder (default ./gamestracker-vault) with docker-compose.yml and a .env with
 # random secrets, then starts the app and its database. Running it again in the same
@@ -17,7 +17,7 @@
 #   REF             git branch or tag the compose file comes from (default: main)
 set -euo pipefail
 
-REPO="TTiagoSousa/GamesTracker-Vault"
+REPO="TTiagoSousa/GamesTracker-Vault-Selfhost"
 REF="${REF:-main}"
 RAW="https://raw.githubusercontent.com/${REPO}/${REF}/deploy/docker"
 INSTALL_DIR="${INSTALL_DIR:-$PWD/gamestracker-vault}"

@@ -4,7 +4,7 @@ import { useApiTokens } from '../../../Hooks/Account/useApiTokens';
 import { dateLocale } from '../../../i18n';
 import './Api_Tokens_Section.scss';
 
-export const API_DOCS_URL = 'https://github.com/TTiagoSousa/GamesTracker-Vault/blob/main/docs/API.md';
+export const API_DOCS_URL = 'https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/blob/main/docs/API.md';
 
 // Days until the token expires; 0 = never
 const EXPIRY_OPTIONS = [0, 30, 90, 365] as const;

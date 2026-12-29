@@ -5,7 +5,7 @@ const REDIRECT_URL = 'https://www.cheapshark.com/redirect?dealID=';
 // CheapShark asks every client to say who it is
 const HEADERS = {
   'User-Agent':
-    'GamesTrackerVault (+https://github.com/TTiagoSousa/GamesTracker-Vault)',
+    'GamesTrackerVault (+https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost)',
 };
 // Games per request in ?ids=
 const BATCH = 25;

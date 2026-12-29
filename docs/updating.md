@@ -4,7 +4,7 @@ Releases follow [semantic versioning](https://semver.org): `vX.Y.Z`, where a new
 version (X) may need something from you, explained in its notes. The server, the web app
 and the Android app share the same number. Each release's notes are in the app
 (**Admin → Versions**, in your language), in [`CHANGELOG.md`](../CHANGELOG.md) and on the
-[GitHub releases](https://github.com/TTiagoSousa/GamesTracker-Vault/releases).
+[GitHub releases](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/releases).
 
 Database migrations run by themselves on every update. Skipping versions is fine.
 
@@ -36,14 +36,14 @@ Installed apps offer the new APK by themselves when the server has it. See
 
 ## Moving from the old repository
 
-Installs made before the project moved to `TTiagoSousa/GamesTracker-Vault` follow the old
+Installs made before the project moved to `TTiagoSousa/GamesTracker-Vault-Selfhost` follow the old
 repository (`gametrackervault`, versions up to v1.6.0). The new repository starts again at
 **v1.0.0** with the same code and the same database, so those installs need one switch.
 
 **Proxmox container** — inside it (`pct enter <CTID>`), as root:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/proxmox/switch-repo.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/proxmox/switch-repo.sh)"
 ```
 
 It makes a database backup, points `/opt/gametracker` at the new repository, removes the

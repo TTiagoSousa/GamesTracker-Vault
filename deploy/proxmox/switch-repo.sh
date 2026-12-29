@@ -6,7 +6,7 @@
 #
 # Inside the container, as root (pct enter <CTID>):
 #
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/proxmox/switch-repo.sh)"
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/proxmox/switch-repo.sh)"
 #
 # What it does: a database backup, points /opt/gametracker at the new repository, drops
 # the old version tags (otherwise v1.6.0 would look newer than v1.0.0) and runs
@@ -18,7 +18,7 @@
 # instead of the latest).
 set -euo pipefail
 
-NEW_URL="${REPO_URL:-https://github.com/TTiagoSousa/GamesTracker-Vault.git}"
+NEW_URL="${REPO_URL:-https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost.git}"
 APP_DIR="/opt/gametracker"
 APP_USER="gametracker"
 APP_HOME="/var/lib/gametracker"

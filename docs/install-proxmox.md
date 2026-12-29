@@ -31,7 +31,7 @@ one command: [Moving from the old repository](./updating.md#moving-from-the-old-
 In the Proxmox **host Shell** (Datacenter → node → Shell), one line:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/proxmox/ct-create.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/proxmox/ct-create.sh)"
 ```
 
 It opens a menu in the style of the community-scripts:
@@ -62,7 +62,7 @@ Without menus (automation): `NONINTERACTIVE=1` plus any variables you want to ch
 the list is in the header of `ct-create.sh`:
 
 ```bash
-NONINTERACTIVE=1 STORAGE=zfs_pool NET_MODE=static IP=192.168.1.50/24 GATEWAY=192.168.1.1 APP_URL=https://gametracker.example.com bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/proxmox/ct-create.sh)"
+NONINTERACTIVE=1 STORAGE=zfs_pool NET_MODE=static IP=192.168.1.50/24 GATEWAY=192.168.1.1 APP_URL=https://gametracker.example.com bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/proxmox/ct-create.sh)"
 ```
 
 ### Without Proxmox (Debian 13 VM or server)
@@ -72,7 +72,7 @@ as root:
 
 ```bash
 apt-get update && apt-get install -y git
-git clone https://github.com/TTiagoSousa/GamesTracker-Vault.git /opt/gametracker
+git clone https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost.git /opt/gametracker
 git -C /opt/gametracker checkout "$(git -C /opt/gametracker tag -l 'v*' --sort=-v:refname | head -1)"
 APP_URL=http://<machine IP> TZ_NAME=Europe/London bash /opt/gametracker/deploy/proxmox/install.sh
 ```

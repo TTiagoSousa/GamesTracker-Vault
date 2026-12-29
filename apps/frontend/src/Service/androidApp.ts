@@ -43,7 +43,7 @@ export const ANDROID_APK_URL = '/downloads/gametracker-vault.apk';
 export const ANDROID_INFO_URL = '/downloads/android.json';
 // The same APK in the repository (a different address: inside the app it opens in the browser)
 export const ANDROID_APK_REPO_URL =
-  'https://github.com/TTiagoSousa/GamesTracker-Vault/raw/main/apps/frontend/public/downloads/gametracker-vault.apk';
+  'https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/raw/main/apps/frontend/public/downloads/gametracker-vault.apk';
 
 export interface AndroidApkInfo {
   version: string;

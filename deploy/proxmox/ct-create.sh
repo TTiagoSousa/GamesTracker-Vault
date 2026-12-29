@@ -3,7 +3,7 @@
 #
 # Run on the Proxmox HOST shell, as root:
 #
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/proxmox/ct-create.sh)"
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/proxmox/ct-create.sh)"
 #
 # Creates a Debian 13 container and installs GamesTracker Vault inside it (Node, PostgreSQL,
 # nginx, the backend as a systemd service). The database lives in the container.
@@ -88,7 +88,7 @@ ONBOOT="${ONBOOT:-1}"
 # as the newest release, since every release is tagged on main.
 VERSION="${VERSION:-${BRANCH:-latest}}"
 [ "$VERSION" = main ] && VERSION=latest
-REPO_URL="${REPO_URL:-https://github.com/TTiagoSousa/GamesTracker-Vault.git}"
+REPO_URL="${REPO_URL:-https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost.git}"
 REPO_TOKEN="${REPO_TOKEN:-}"
 APP_URL="${APP_URL:-}"
 ADMIN_USERNAME="${ADMIN_USERNAME:-admin}"

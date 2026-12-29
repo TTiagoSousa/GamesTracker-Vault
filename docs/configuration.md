@@ -34,7 +34,7 @@ Set by the installs, not by hand:
 | Variable | Set by | What it does |
 |---|---|---|
 | `APP_VERSION`, `APP_COMMIT`, `APP_BUILD_DATE` | Docker image build | The version shown in Admin. With it, releases are read from GitHub instead of git. |
-| `RELEASES_REPO` | — (default `TTiagoSousa/GamesTracker-Vault`) | The GitHub repository a Docker install compares its version with. |
+| `RELEASES_REPO` | — (default `TTiagoSousa/GamesTracker-Vault-Selfhost`) | The GitHub repository a Docker install compares its version with. |
 | `APP_DIR` | Proxmox systemd unit | The git checkout the version is read from. |
 | `SYSTEM_UPDATES_DIR` | Proxmox systemd unit | Enables in-app updates (the folder the updater watches). |
 

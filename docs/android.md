@@ -12,7 +12,7 @@ Get the APK from any of these:
 - **Your server:** Help → Android app → Download (the server publishes the APK at
   `/downloads/gametracker-vault.apk`);
 - **GitHub:** the `gamestracker-vault-vX.Y.Z.apk` attached to each
-  [release](https://github.com/TTiagoSousa/GamesTracker-Vault/releases).
+  [release](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/releases).
 
 Open the file on the phone, allow installing from that source when Android asks, and tap
 **Install**.

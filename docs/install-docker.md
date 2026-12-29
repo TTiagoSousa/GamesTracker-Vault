@@ -10,7 +10,7 @@ compose file adds PostgreSQL 17. Images exist for `linux/amd64` and `linux/arm64
 ## Quick start (script)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/docker/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/docker/install.sh | bash
 ```
 
 The script:
@@ -23,7 +23,7 @@ The script:
 Change where it installs, the port or the address with variables in front of `bash`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/docker/install.sh \
+curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/docker/install.sh \
   | INSTALL_DIR=/opt/gamestracker PORT=8090 APP_URL=https://games.example.com bash
 ```
 
@@ -43,8 +43,8 @@ file and image and keeps your `.env`.
 
 ```bash
 mkdir gamestracker-vault && cd gamestracker-vault
-curl -fsSLO https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/docker/docker-compose.yml
-curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault/main/deploy/docker/.env.example -o .env
+curl -fsSLO https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/docker/docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/TTiagoSousa/GamesTracker-Vault-Selfhost/main/deploy/docker/.env.example -o .env
 # fill in DB_PASSWORD, JWT_SECRET, TOKEN_ENCRYPTION_KEY and ADMIN_PASSWORD (see the comments)
 docker compose up -d
 ```
@@ -81,8 +81,8 @@ the database; without it they cannot be read back after a restore.
 ## Building the image yourself
 
 ```bash
-git clone https://github.com/TTiagoSousa/GamesTracker-Vault.git
-cd GamesTracker-Vault
+git clone https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost.git
+cd GamesTracker-Vault-Selfhost
 docker build -t gamestracker-vault:local --build-arg APP_VERSION=dev .
 ```
 

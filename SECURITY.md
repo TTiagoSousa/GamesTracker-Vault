@@ -12,7 +12,7 @@ Fixes go into the latest release. Update to it before reporting, if you can.
 ## Reporting a vulnerability
 
 Please **do not open a public issue**. Report it privately through GitHub:
-**[Security → Report a vulnerability](https://github.com/TTiagoSousa/GamesTracker-Vault/security/advisories/new)**.
+**[Security → Report a vulnerability](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/security/advisories/new)**.
 
 Include what you can:
 

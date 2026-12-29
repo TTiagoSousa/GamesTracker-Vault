@@ -58,7 +58,7 @@ Service Agreement — each installation uses its own Twitch application.
 
 ## Pieces
 
-A single repository (public on GitHub, `TTiagoSousa/GamesTracker-Vault`), a monorepo with npm workspaces:
+A single repository (public on GitHub, `TTiagoSousa/GamesTracker-Vault-Selfhost`), a monorepo with npm workspaces:
 
 ```
 ┌──────────────────────────────┐        ┌──────────────────────────────┐

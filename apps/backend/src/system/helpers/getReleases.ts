@@ -167,7 +167,7 @@ export async function getReleases(
 
 /** owner/name of the repository whose releases a Docker install follows. */
 export function releasesRepo(): string {
-  return process.env.RELEASES_REPO || 'TTiagoSousa/GamesTracker-Vault';
+  return process.env.RELEASES_REPO || 'TTiagoSousa/GamesTracker-Vault-Selfhost';
 }
 
 interface GithubRelease {

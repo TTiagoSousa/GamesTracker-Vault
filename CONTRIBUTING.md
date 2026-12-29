@@ -2,7 +2,7 @@
 
 Thanks for helping. Bug reports, ideas, translations, docs and code are all welcome.
 
-- **Bugs and ideas:** open an [issue](https://github.com/TTiagoSousa/GamesTracker-Vault/issues/new/choose)
+- **Bugs and ideas:** open an [issue](https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/issues/new/choose)
   with the template.
 - **Security problems:** never in a public issue — see [SECURITY.md](./SECURITY.md).
 - **Code:** for anything bigger than a small fix, open an issue first so we agree on the
@@ -31,8 +31,8 @@ You need **Node 22+** and **PostgreSQL 15+** (a local install or
 `docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=dev postgres:17-alpine`).
 
 ```bash
-git clone https://github.com/TTiagoSousa/GamesTracker-Vault.git
-cd GamesTracker-Vault
+git clone https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost.git
+cd GamesTracker-Vault-Selfhost
 npm install
 cp apps/backend/.env.example apps/backend/.env    # set DATABASE_URL, JWT_SECRET, TOKEN_ENCRYPTION_KEY
 echo "VITE_API_URL=/api" > apps/frontend/.env.local

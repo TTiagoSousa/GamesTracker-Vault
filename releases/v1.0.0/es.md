@@ -1,7 +1,7 @@
 GamesTracker Vault 1.0.0 — la primera versión pública
 
 ### Features
-- **open source**: el proyecto pasa a llamarse GamesTracker Vault, con la licencia GNU AGPL-3.0, en github.com/TTiagoSousa/GamesTracker-Vault
+- **open source**: el proyecto pasa a llamarse GamesTracker Vault, con la licencia GNU AGPL-3.0, en github.com/TTiagoSousa/GamesTracker-Vault-Selfhost
 - **docker**: una imagen para amd64 y arm64, un archivo compose con PostgreSQL y un script de instalación en un solo comando; la página Versiones avisa a las instalaciones Docker cuando hay una versión nueva
 - **android**: la app tiene la misma versión que el servidor y avisa cuando dejan de coincidir; acepta las autoridades de certificados que instales en el móvil (servidores con certificado propio); una build para F-Droid sin actualización automática
 - **estantería**: una estantería por persona, con estados, horas, fechas, nota, apuntes y la plataforma en la que jugaste

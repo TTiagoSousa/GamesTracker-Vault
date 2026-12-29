@@ -1,7 +1,7 @@
 # 15 · Deploy and environment
 
 A single **LXC container on Proxmox** (Debian 13), without Docker or Coolify. The code is public
-on GitHub (`https://github.com/TTiagoSousa/GamesTracker-Vault.git` — the URL the scripts
+on GitHub (`https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost.git` — the URL the scripts
 clone). The scripts live in
 `deploy/proxmox/` (the Docker install is in `deploy/docker/`, guide in
 [install-docker.md](../install-docker.md)) — the full step-by-step is in

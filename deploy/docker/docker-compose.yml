@@ -4,7 +4,7 @@
 #   docker compose up -d
 #
 # Open http://<this machine>:8080. Update with:  docker compose pull && docker compose up -d
-# Docs: https://github.com/TTiagoSousa/GamesTracker-Vault/blob/main/docs/install-docker.md
+# Docs: https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost/blob/main/docs/install-docker.md
 name: gamestracker-vault
 
 services:

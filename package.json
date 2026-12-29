@@ -6,7 +6,7 @@
   "description": "Self-hosted game tracker: NestJS server, React web app and an Android client.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/TTiagoSousa/GamesTracker-Vault.git"
+    "url": "https://github.com/TTiagoSousa/GamesTracker-Vault-Selfhost.git"
   },
   "workspaces": [
     "packages/*",
